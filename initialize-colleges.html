@@ -81,16 +81,16 @@
 </head>
 <body>
     <div class="container">
-        <h1>Ã°Å¸Ââ€”Ã¯Â¸Â Initialize Colleges Collection</h1>
+        <h1>🏗️ Initialize Colleges Collection</h1>
         <p>This tool creates the initial colleges collection and sets up the database structure for multi-college support.</p>
         
         <div class="warning">
-            <strong>Ã¢Å¡Â Ã¯Â¸Â Important:</strong> Make sure you've updated your Firestore rules first!
+            <strong>âš ï¸ Important:</strong> Make sure you've updated your Firestore rules first!
         </div>
         
         <div class="step">
             <h3>Step 1: Update Firestore Rules</h3>
-            <p>Copy the rules below and paste them in Firebase Console Ã¢â€ â€™ Firestore Ã¢â€ â€™ Rules:</p>
+            <p>Copy the rules below and paste them in Firebase Console â†’ Firestore â†’ Rules:</p>
             <pre id="firestoreRules">Loading rules...</pre>
             <button onclick="copyRules()">Copy Rules</button>
             <a href="https://console.firebase.google.com" target="_blank" style="margin-left: 1rem;">Open Firebase Console</a>
@@ -142,7 +142,7 @@
             currentUser = user;
             if (!user) {
                 document.getElementById('initResult').innerHTML = 
-                    '<div class="error">Ã¢ÂÅ’ Please login first</div>';
+                    '<div class="error">âŒ Please login first</div>';
                 document.getElementById('initBtn').disabled = true;
             }
         });
@@ -157,7 +157,7 @@
         window.initializeDatabase = async function() {
             if (!currentUser) {
                 document.getElementById('initResult').innerHTML = 
-                    '<div class="error">Ã¢ÂÅ’ Please login first</div>';
+                    '<div class="error">âŒ Please login first</div>';
                 return;
             }
 
@@ -198,12 +198,12 @@
                 await setDoc(doc(db, "colleges", "default-college"), defaultCollege);
 
                 document.getElementById('initResult').innerHTML = 
-                    '<div class="success">Ã¢Å“â€¦ Colleges collection initialized successfully!<br>Default college created with ID: default-college</div>';
+                    '<div class="success">✅ Colleges collection initialized successfully!<br>Default college created with ID: default-college</div>';
 
             } catch (error) {
                 console.error('Initialization error:', error);
                 document.getElementById('initResult').innerHTML = 
-                    '<div class="error">Ã¢ÂÅ’ Error initializing database: ' + error.message + '<br><br>Make sure you\'ve updated the Firestore rules first!</div>';
+                    '<div class="error">âŒ Error initializing database: ' + error.message + '<br><br>Make sure you\'ve updated the Firestore rules first!</div>';
             } finally {
                 initBtn.disabled = false;
                 initBtn.textContent = 'Initialize Colleges Collection';
@@ -213,7 +213,7 @@
         window.testAccess = async function() {
             if (!currentUser) {
                 document.getElementById('testResult').innerHTML = 
-                    '<div class="error">Ã¢ÂÅ’ Please login first</div>';
+                    '<div class="error">âŒ Please login first</div>';
                 return;
             }
 
@@ -222,16 +222,16 @@
                 
                 if (collegesSnapshot.empty) {
                     document.getElementById('testResult').innerHTML = 
-                        '<div class="warning">Ã¢Å¡Â Ã¯Â¸Â No colleges found. Please initialize the database first.</div>';
+                        '<div class="warning">âš ï¸ No colleges found. Please initialize the database first.</div>';
                 } else {
                     document.getElementById('testResult').innerHTML = 
-                        '<div class="success">Ã¢Å“â€¦ Access successful! Found ' + collegesSnapshot.size + ' college(s).</div>';
+                        '<div class="success">✅ Access successful! Found ' + collegesSnapshot.size + ' college(s).</div>';
                 }
 
             } catch (error) {
                 console.error('Test access error:', error);
                 document.getElementById('testResult').innerHTML = 
-                    '<div class="error">Ã¢ÂÅ’ Access test failed: ' + error.message + '<br><br>Please check your Firestore rules.</div>';
+                    '<div class="error">âŒ Access test failed: ' + error.message + '<br><br>Please check your Firestore rules.</div>';
             }
         };
     </script>

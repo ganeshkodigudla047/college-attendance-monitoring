@@ -1,0 +1,16 @@
+name: UTF-8 source check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-encoding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check text encoding and HTML charset declarations
+        run: node scripts/check-encoding.js
