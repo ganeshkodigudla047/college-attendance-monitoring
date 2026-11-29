@@ -1,0 +1,361 @@
+/* Shared enterprise dashboard system. Loaded only by the four role dashboards. */
+body.student-workspace,
+body.staff-workspace,
+body.college-admin-workspace,
+body.superadmin-workspace {
+	--ws-bg: #0b1020;
+	--ws-panel: #151c30;
+	--ws-panel-raised: #1a2238;
+	--ws-line: #ffffff16;
+	--ws-ink: #edf1fc;
+	--ws-muted: #9ca9c4;
+	--ws-blue: #7488ff;
+	--ws-violet: #a17aff;
+	--ws-cyan: #52c8e8;
+	color-scheme: dark;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body.student-workspace { --ws-accent: #42c6e7; --ws-accent-2: #667cff; }
+body.staff-workspace { --ws-accent: #9b7aff; --ws-accent-2: #5e8cff; }
+body.college-admin-workspace { --ws-accent: #4eafff; --ws-accent-2: #4bd0bc; }
+body.superadmin-workspace { --ws-accent: #7784ff; --ws-accent-2: #aa75ff; }
+
+body.student-workspace[data-theme="dark"]:not(.has-bg),
+body.staff-workspace[data-theme="dark"]:not(.has-bg),
+body.college-admin-workspace[data-theme="dark"]:not(.has-bg),
+body.superadmin-workspace[data-theme="dark"]:not(.has-bg) {
+	color: var(--ws-ink) !important;
+	background: radial-gradient(ellipse at 86% 0%, color-mix(in srgb, var(--ws-accent) 13%, transparent), transparent 34%), var(--ws-bg) !important;
+}
+body.student-workspace[data-theme="dark"].has-bg,
+body.staff-workspace[data-theme="dark"].has-bg,
+body.college-admin-workspace[data-theme="dark"].has-bg,
+body.superadmin-workspace[data-theme="dark"].has-bg { background-color: var(--ws-bg) !important; }
+
+body.student-workspace[data-theme="dark"] .header,
+body.staff-workspace[data-theme="dark"] .header,
+body.college-admin-workspace[data-theme="dark"] .header,
+body.superadmin-workspace[data-theme="dark"] .header {
+	color: var(--ws-ink) !important;
+	background: rgba(17, 23, 40, .9) !important;
+	border-color: var(--ws-line) !important;
+	box-shadow: 0 12px 34px #05081735 !important;
+	backdrop-filter: blur(18px);
+}
+body.student-workspace[data-theme="dark"] .sidebar,
+body.staff-workspace[data-theme="dark"] .sidebar,
+body.college-admin-workspace[data-theme="dark"] .sidebar,
+body.superadmin-workspace[data-theme="dark"] .sidebar {
+	color: #d9e0f2 !important;
+	background: linear-gradient(180deg, #151b30, #101528) !important;
+	border-color: var(--ws-line) !important;
+	box-shadow: 14px 0 44px #0508172d !important;
+}
+body.student-workspace[data-theme="dark"] .sidebar-footer,
+body.staff-workspace[data-theme="dark"] .sidebar-footer,
+body.college-admin-workspace[data-theme="dark"] .sidebar-footer,
+body.superadmin-workspace[data-theme="dark"] .sidebar-footer { color: var(--ws-ink) !important; border-color: var(--ws-line) !important; background: transparent !important; }
+
+body.student-workspace[data-theme="dark"] .main,
+body.staff-workspace[data-theme="dark"] .main,
+body.college-admin-workspace[data-theme="dark"] .main,
+body.superadmin-workspace[data-theme="dark"] .main { color: var(--ws-ink) !important; background: transparent !important; }
+body.student-workspace[data-theme="dark"] .main > .section,
+body.staff-workspace[data-theme="dark"] .main > .section,
+body.college-admin-workspace[data-theme="dark"] .main > .section,
+body.superadmin-workspace[data-theme="dark"] .main > .section,
+body.student-workspace[data-theme="dark"] .main > .page,
+body.staff-workspace[data-theme="dark"] .main > .page,
+body.college-admin-workspace[data-theme="dark"] .main > .page,
+body.superadmin-workspace[data-theme="dark"] .main > .page { color: var(--ws-ink) !important; }
+
+body.student-workspace[data-theme="dark"] .sidebar li.active,
+body.staff-workspace[data-theme="dark"] .sidebar li.active,
+body.college-admin-workspace[data-theme="dark"] .sidebar li.active,
+body.superadmin-workspace[data-theme="dark"] .sidebar li.active {
+	color: #fff !important;
+	background: linear-gradient(100deg, color-mix(in srgb, var(--ws-accent) 28%, transparent), color-mix(in srgb, var(--ws-accent-2) 16%, transparent)) !important;
+	box-shadow: inset 3px 0 var(--ws-accent) !important;
+}
+body.student-workspace[data-theme="dark"] .sidebar li:hover,
+body.staff-workspace[data-theme="dark"] .sidebar li:hover,
+body.college-admin-workspace[data-theme="dark"] .sidebar li:hover,
+body.superadmin-workspace[data-theme="dark"] .sidebar li:hover { color: #fff !important; background: #ffffff0c !important; }
+
+body.student-workspace[data-theme="dark"] .stat-card,
+body.staff-workspace[data-theme="dark"] .stat-card,
+body.college-admin-workspace[data-theme="dark"] .stat-card,
+body.superadmin-workspace[data-theme="dark"] .stat-card,
+body.student-workspace[data-theme="dark"] .card,
+body.staff-workspace[data-theme="dark"] .card,
+body.college-admin-workspace[data-theme="dark"] .card,
+body.superadmin-workspace[data-theme="dark"] .card,
+body.student-workspace[data-theme="dark"] .session-card,
+body.staff-workspace[data-theme="dark"] .session-card,
+body.college-admin-workspace[data-theme="dark"] .session-card,
+body.superadmin-workspace[data-theme="dark"] .session-card,
+body.student-workspace[data-theme="dark"] .records-container,
+body.staff-workspace[data-theme="dark"] .records-container,
+body.college-admin-workspace[data-theme="dark"] .records-container,
+body.superadmin-workspace[data-theme="dark"] .records-container,
+body.student-workspace[data-theme="dark"] .attendance-box,
+body.staff-workspace[data-theme="dark"] .attendance-box,
+body.college-admin-workspace[data-theme="dark"] .attendance-box,
+body.superadmin-workspace[data-theme="dark"] .attendance-box,
+body.student-workspace[data-theme="dark"] .section-card,
+body.staff-workspace[data-theme="dark"] .section-card,
+body.college-admin-workspace[data-theme="dark"] .section-card,
+body.superadmin-workspace[data-theme="dark"] .section-card,
+body.student-workspace[data-theme="dark"] .panel,
+body.staff-workspace[data-theme="dark"] .panel,
+body.college-admin-workspace[data-theme="dark"] .panel,
+body.superadmin-workspace[data-theme="dark"] .panel,
+body.student-workspace[data-theme="dark"] .status-box,
+body.staff-workspace[data-theme="dark"] .status-box,
+body.college-admin-workspace[data-theme="dark"] .status-box,
+body.superadmin-workspace[data-theme="dark"] .status-box,
+body.student-workspace[data-theme="dark"] .admin-settings-box,
+body.staff-workspace[data-theme="dark"] .admin-settings-box,
+body.college-admin-workspace[data-theme="dark"] .admin-settings-box,
+body.superadmin-workspace[data-theme="dark"] .admin-settings-box,
+body.student-workspace[data-theme="dark"] .table-container,
+body.staff-workspace[data-theme="dark"] .table-container,
+body.college-admin-workspace[data-theme="dark"] .table-container,
+body.superadmin-workspace[data-theme="dark"] .table-container,
+body.student-workspace[data-theme="dark"] .profile-card-v2,
+body.staff-workspace[data-theme="dark"] .profile-card-v2,
+body.college-admin-workspace[data-theme="dark"] .profile-card-v2,
+body.superadmin-workspace[data-theme="dark"] .profile-card-v2,
+body.student-workspace[data-theme="dark"] .sa-stat-card,
+body.staff-workspace[data-theme="dark"] .sa-stat-card,
+body.college-admin-workspace[data-theme="dark"] .sa-stat-card,
+body.superadmin-workspace[data-theme="dark"] .sa-stat-card {
+	color: var(--ws-ink) !important;
+	background: linear-gradient(150deg, #1a2238, #151c30) !important;
+	border-color: var(--ws-line) !important;
+	box-shadow: 0 14px 38px #0508172b !important;
+}
+body.student-workspace[data-theme="dark"] .stat-card:hover,
+body.staff-workspace[data-theme="dark"] .stat-card:hover,
+body.college-admin-workspace[data-theme="dark"] .stat-card:hover,
+body.superadmin-workspace[data-theme="dark"] .stat-card:hover,
+body.student-workspace[data-theme="dark"] .card:hover,
+body.staff-workspace[data-theme="dark"] .card:hover,
+body.college-admin-workspace[data-theme="dark"] .card:hover,
+body.superadmin-workspace[data-theme="dark"] .card:hover { border-color: color-mix(in srgb, var(--ws-accent) 48%, transparent) !important; box-shadow: 0 20px 44px #05081742 !important; }
+
+body.student-workspace[data-theme="dark"] .greeting-container,
+body.student-workspace[data-theme="dark"] .greeting-block { color: #f5f8ff !important; background: radial-gradient(ellipse at 88% 0%, #5dd9ef26, transparent 38%), linear-gradient(115deg, #142b43, #1a3155 65%, #283666) !important; border: 1px solid #7bd8ed28 !important; box-shadow: 0 24px 58px #02071645 !important; }
+body.staff-workspace[data-theme="dark"] .greeting-container,
+body.staff-workspace[data-theme="dark"] .greeting-block { color: #f5f8ff !important; background: radial-gradient(ellipse at 88% 0%, #a17aff30, transparent 38%), linear-gradient(115deg, #201c3e, #25294e 65%, #253a60) !important; border: 1px solid #a98cff2a !important; box-shadow: 0 24px 58px #02071645 !important; }
+body.college-admin-workspace[data-theme="dark"] .greeting-container,
+body.college-admin-workspace[data-theme="dark"] .greeting-block,
+body.college-admin-workspace[data-theme="dark"] #greetingBlock { color: #f5f8ff !important; background: radial-gradient(ellipse at 88% 0%, #58dfd126, transparent 38%), linear-gradient(115deg, #142b3f, #193752 65%, #24425c) !important; border: 1px solid #68dccc2a !important; box-shadow: 0 24px 58px #02071645 !important; }
+body.superadmin-workspace[data-theme="dark"] .sa-greeting { background: radial-gradient(ellipse at 88% 12%, #a193ff24, transparent 34%), linear-gradient(120deg, #17203b, #222d56 61%, #33335f) !important; }
+
+body.student-workspace[data-theme="dark"] table,
+body.staff-workspace[data-theme="dark"] table,
+body.college-admin-workspace[data-theme="dark"] table,
+body.superadmin-workspace[data-theme="dark"] table { color: #e5eaf7 !important; background: #151c30 !important; }
+body.student-workspace[data-theme="dark"] th,
+body.staff-workspace[data-theme="dark"] th,
+body.college-admin-workspace[data-theme="dark"] th,
+body.superadmin-workspace[data-theme="dark"] th { color: #b9c4dc !important; background: #202943 !important; border-color: var(--ws-line) !important; }
+body.student-workspace[data-theme="dark"] td,
+body.staff-workspace[data-theme="dark"] td,
+body.college-admin-workspace[data-theme="dark"] td,
+body.superadmin-workspace[data-theme="dark"] td { color: #dce3f3 !important; background-color: transparent !important; border-color: #ffffff10 !important; }
+body.student-workspace[data-theme="dark"] tbody tr:hover,
+body.staff-workspace[data-theme="dark"] tbody tr:hover,
+body.college-admin-workspace[data-theme="dark"] tbody tr:hover,
+body.superadmin-workspace[data-theme="dark"] tbody tr:hover { background: #ffffff08 !important; }
+
+body.student-workspace[data-theme="dark"] input,
+body.staff-workspace[data-theme="dark"] input,
+body.college-admin-workspace[data-theme="dark"] input,
+body.superadmin-workspace[data-theme="dark"] input,
+body.student-workspace[data-theme="dark"] select,
+body.staff-workspace[data-theme="dark"] select,
+body.college-admin-workspace[data-theme="dark"] select,
+body.superadmin-workspace[data-theme="dark"] select,
+body.student-workspace[data-theme="dark"] textarea,
+body.staff-workspace[data-theme="dark"] textarea,
+body.college-admin-workspace[data-theme="dark"] textarea,
+body.superadmin-workspace[data-theme="dark"] textarea { color: #edf1fc !important; background: #10172a !important; border-color: #ffffff20 !important; }
+body.student-workspace[data-theme="dark"] input::placeholder,
+body.staff-workspace[data-theme="dark"] input::placeholder,
+body.college-admin-workspace[data-theme="dark"] input::placeholder,
+body.superadmin-workspace[data-theme="dark"] input::placeholder,
+body.student-workspace[data-theme="dark"] textarea::placeholder,
+body.staff-workspace[data-theme="dark"] textarea::placeholder,
+body.college-admin-workspace[data-theme="dark"] textarea::placeholder,
+body.superadmin-workspace[data-theme="dark"] textarea::placeholder { color: #7f8ba6 !important; }
+
+body.student-workspace[data-theme="dark"] .stat-label,
+body.staff-workspace[data-theme="dark"] .stat-label,
+body.college-admin-workspace[data-theme="dark"] .stat-label,
+body.superadmin-workspace[data-theme="dark"] .stat-label,
+body.student-workspace[data-theme="dark"] .card-subtitle,
+body.staff-workspace[data-theme="dark"] .card-subtitle,
+body.college-admin-workspace[data-theme="dark"] .card-subtitle,
+body.superadmin-workspace[data-theme="dark"] .card-subtitle { color: var(--ws-muted) !important; }
+body.student-workspace[data-theme="dark"] .stat-value,
+body.staff-workspace[data-theme="dark"] .stat-value,
+body.college-admin-workspace[data-theme="dark"] .stat-value,
+body.superadmin-workspace[data-theme="dark"] .stat-value,
+body.student-workspace[data-theme="dark"] .card-value,
+body.staff-workspace[data-theme="dark"] .card-value,
+body.college-admin-workspace[data-theme="dark"] .card-value,
+body.superadmin-workspace[data-theme="dark"] .card-value { color: #f5f7ff !important; }
+
+body.student-workspace[data-theme="dark"] main h1,
+body.staff-workspace[data-theme="dark"] main h1,
+body.college-admin-workspace[data-theme="dark"] main h1,
+body.superadmin-workspace[data-theme="dark"] main h1,
+body.student-workspace[data-theme="dark"] main h2,
+body.staff-workspace[data-theme="dark"] main h2,
+body.college-admin-workspace[data-theme="dark"] main h2,
+body.superadmin-workspace[data-theme="dark"] main h2,
+body.student-workspace[data-theme="dark"] main h3,
+body.staff-workspace[data-theme="dark"] main h3,
+body.college-admin-workspace[data-theme="dark"] main h3,
+body.superadmin-workspace[data-theme="dark"] main h3,
+body.student-workspace[data-theme="dark"] main h4,
+body.staff-workspace[data-theme="dark"] main h4,
+body.college-admin-workspace[data-theme="dark"] main h4,
+body.superadmin-workspace[data-theme="dark"] main h4,
+body.student-workspace[data-theme="dark"] .card-title,
+body.staff-workspace[data-theme="dark"] .card-title,
+body.college-admin-workspace[data-theme="dark"] .card-title,
+body.superadmin-workspace[data-theme="dark"] .card-title,
+body.student-workspace[data-theme="dark"] .status-title,
+body.staff-workspace[data-theme="dark"] .status-title,
+body.college-admin-workspace[data-theme="dark"] .status-title,
+body.superadmin-workspace[data-theme="dark"] .status-title,
+body.student-workspace[data-theme="dark"] .step-title,
+body.staff-workspace[data-theme="dark"] .step-title,
+body.college-admin-workspace[data-theme="dark"] .step-title,
+body.superadmin-workspace[data-theme="dark"] .step-title { color: #e8eefb !important; }
+body.student-workspace[data-theme="dark"] main p,
+body.staff-workspace[data-theme="dark"] main p,
+body.college-admin-workspace[data-theme="dark"] main p,
+body.superadmin-workspace[data-theme="dark"] main p,
+body.student-workspace[data-theme="dark"] .card-subtitle,
+body.staff-workspace[data-theme="dark"] .card-subtitle,
+body.college-admin-workspace[data-theme="dark"] .card-subtitle,
+body.superadmin-workspace[data-theme="dark"] .card-subtitle,
+body.student-workspace[data-theme="dark"] .step-description,
+body.staff-workspace[data-theme="dark"] .step-description,
+body.college-admin-workspace[data-theme="dark"] .step-description,
+body.superadmin-workspace[data-theme="dark"] .step-description,
+body.student-workspace[data-theme="dark"] .session-label,
+body.staff-workspace[data-theme="dark"] .session-label,
+body.college-admin-workspace[data-theme="dark"] .session-label,
+body.superadmin-workspace[data-theme="dark"] .session-label,
+body.student-workspace[data-theme="dark"] .admin-setting-label,
+body.staff-workspace[data-theme="dark"] .admin-setting-label,
+body.college-admin-workspace[data-theme="dark"] .admin-setting-label,
+body.superadmin-workspace[data-theme="dark"] .admin-setting-label { color: #aeb9d0 !important; }
+body.student-workspace[data-theme="dark"] .session-value,
+body.staff-workspace[data-theme="dark"] .session-value,
+body.college-admin-workspace[data-theme="dark"] .session-value,
+body.superadmin-workspace[data-theme="dark"] .session-value,
+body.student-workspace[data-theme="dark"] .home-session-name,
+body.staff-workspace[data-theme="dark"] .home-session-name,
+body.college-admin-workspace[data-theme="dark"] .home-session-name,
+body.superadmin-workspace[data-theme="dark"] .home-session-name,
+body.student-workspace[data-theme="dark"] .admin-settings-title,
+body.staff-workspace[data-theme="dark"] .admin-settings-title,
+body.college-admin-workspace[data-theme="dark"] .admin-settings-title,
+body.superadmin-workspace[data-theme="dark"] .admin-settings-title,
+body.student-workspace[data-theme="dark"] .admin-setting-value,
+body.staff-workspace[data-theme="dark"] .admin-setting-value,
+body.college-admin-workspace[data-theme="dark"] .admin-setting-value,
+body.superadmin-workspace[data-theme="dark"] .admin-setting-value { color: #e8eefb !important; }
+body.student-workspace[data-theme="dark"] .admin-setting-item,
+body.staff-workspace[data-theme="dark"] .admin-setting-item,
+body.college-admin-workspace[data-theme="dark"] .admin-setting-item,
+body.superadmin-workspace[data-theme="dark"] .admin-setting-item { background: #1a2238 !important; border-color: var(--ws-line) !important; }
+
+body.student-workspace[data-theme="dark"].has-bg .stat-card,
+body.staff-workspace[data-theme="dark"].has-bg .stat-card,
+body.college-admin-workspace[data-theme="dark"].has-bg .stat-card,
+body.superadmin-workspace[data-theme="dark"].has-bg .sa-stat-card,
+body.student-workspace[data-theme="dark"].has-bg .card,
+body.staff-workspace[data-theme="dark"].has-bg .card,
+body.college-admin-workspace[data-theme="dark"].has-bg .card,
+body.superadmin-workspace[data-theme="dark"].has-bg .sa-card,
+body.student-workspace[data-theme="dark"].has-bg .status-box,
+body.staff-workspace[data-theme="dark"].has-bg .status-box,
+body.college-admin-workspace[data-theme="dark"].has-bg .status-box,
+body.superadmin-workspace[data-theme="dark"].has-bg .status-box,
+body.student-workspace[data-theme="dark"].has-bg .session-card,
+body.staff-workspace[data-theme="dark"].has-bg .session-card,
+body.college-admin-workspace[data-theme="dark"].has-bg .session-card,
+body.superadmin-workspace[data-theme="dark"].has-bg .session-card,
+body.student-workspace[data-theme="dark"].has-bg .records-container,
+body.staff-workspace[data-theme="dark"].has-bg .records-container,
+body.college-admin-workspace[data-theme="dark"].has-bg .records-container,
+body.superadmin-workspace[data-theme="dark"].has-bg .records-container,
+body.student-workspace[data-theme="dark"].has-bg .admin-settings-box,
+body.staff-workspace[data-theme="dark"].has-bg .admin-settings-box,
+body.college-admin-workspace[data-theme="dark"].has-bg .admin-settings-box,
+body.superadmin-workspace[data-theme="dark"].has-bg .admin-settings-box,
+body.student-workspace[data-theme="dark"].has-bg .page.section,
+body.staff-workspace[data-theme="dark"].has-bg .page.section,
+body.college-admin-workspace[data-theme="dark"].has-bg .page.section,
+body.superadmin-workspace[data-theme="dark"].has-bg .page.section {
+	background: rgba(15, 23, 42, .78) !important;
+	border-color: #ffffff2b !important;
+	backdrop-filter: blur(16px) !important;
+}
+
+body.student-workspace[data-theme="dark"] .notification-list,
+body.staff-workspace[data-theme="dark"] .notification-list,
+body.college-admin-workspace[data-theme="dark"] .notification-list,
+body.superadmin-workspace[data-theme="dark"] .notification-list,
+body.student-workspace[data-theme="dark"] .notify-list,
+body.staff-workspace[data-theme="dark"] .notify-list,
+body.college-admin-workspace[data-theme="dark"] .notify-list,
+body.superadmin-workspace[data-theme="dark"] .notify-list,
+body.student-workspace[data-theme="dark"] .modal,
+body.staff-workspace[data-theme="dark"] .modal,
+body.college-admin-workspace[data-theme="dark"] .modal,
+body.superadmin-workspace[data-theme="dark"] .modal,
+body.student-workspace[data-theme="dark"] .modal-content,
+body.staff-workspace[data-theme="dark"] .modal-content,
+body.college-admin-workspace[data-theme="dark"] .modal-content,
+body.superadmin-workspace[data-theme="dark"] .modal-content { color: var(--ws-ink) !important; background: #1a2238 !important; border-color: var(--ws-line) !important; }
+
+/* Role-specific emphasis keeps the same visual language while reflecting the job. */
+body.student-workspace[data-theme="dark"] .cards-container { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+body.staff-workspace[data-theme="dark"] .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+body.staff-workspace[data-theme="dark"] .card-header { border-color: var(--ws-line) !important; }
+body.college-admin-workspace[data-theme="dark"] .page.section { border: 1px solid var(--ws-line) !important; border-radius: 18px !important; background: #121a2c !important; box-shadow: 0 18px 48px #05081724 !important; }
+body.college-admin-workspace[data-theme="dark"] .status-title { color: #dfe6f7 !important; }
+body.superadmin-workspace[data-theme="dark"] .sa-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+body.student-workspace[data-theme="light"],
+body.staff-workspace[data-theme="light"],
+body.college-admin-workspace[data-theme="light"],
+body.superadmin-workspace[data-theme="light"] { color-scheme: light; }
+
+@media (max-width: 900px) {
+	body.student-workspace[data-theme="dark"] .cards-container,
+	body.staff-workspace[data-theme="dark"] .stats-grid,
+	body.superadmin-workspace[data-theme="dark"] .sa-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+	body.student-workspace[data-theme="dark"] .cards-container,
+	body.staff-workspace[data-theme="dark"] .stats-grid,
+	body.superadmin-workspace[data-theme="dark"] .sa-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+	body.student-workspace[data-theme="dark"] .stat-card,
+	body.staff-workspace[data-theme="dark"] .stat-card,
+	body.college-admin-workspace[data-theme="dark"] .stat-card { min-width: 0; }
+	body.college-admin-workspace[data-theme="dark"] .page.section { padding: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body.student-workspace *, body.staff-workspace *, body.college-admin-workspace *, body.superadmin-workspace *,
+	body.student-workspace *::before, body.staff-workspace *::before, body.college-admin-workspace *::before, body.superadmin-workspace *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

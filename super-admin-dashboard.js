@@ -242,7 +242,9 @@ const activeColleges = document.getElementById("activeColleges");
 const totalSystemUsers = document.getElementById("totalSystemUsers");
 const totalCollegeAdmins = document.getElementById("totalCollegeAdmins");
 const pendingCount = document.getElementById("pendingCount");
-const systemHealthPercent = document.getElementById("systemHealthPercent");
+const totalStudentsMetric = document.getElementById("totalStudents");
+const totalFacultyMetric = document.getElementById("totalFaculty");
+const totalDepartmentsMetric = document.getElementById("totalDepartments");
 const notifyCount = document.getElementById("notifyCount");
 
 const currentSession = document.getElementById("currentSession");
@@ -589,6 +591,12 @@ function updateUserInfo(user) {
 /* ================= MENU ================= */
 
 const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+// Keep the drawer closed on phones until the menu button is used.
+if (window.matchMedia("(max-width: 768px)").matches) {
+	sidebar.classList.remove("show");
+	if (sidebarOverlay) sidebarOverlay.classList.remove("show");
+}
 
 menuBtn.onclick = () => {
 	sidebar.classList.toggle("show");
@@ -1320,6 +1328,32 @@ async function initializeAcademicYearManagement() {
 	}
 }
 
+function animateSuperAdminMetric(element, targetValue) {
+	if (!element || !Number.isFinite(targetValue)) return;
+	const previousTarget = Number(element.dataset.metricTarget);
+	if (previousTarget === targetValue) return;
+	const startValue = Number.isFinite(previousTarget)
+		? previousTarget
+		: (Number(element.textContent.replace(/[^\d.-]/g, "")) || 0);
+	const token = Number(element.dataset.metricAnimation || 0) + 1;
+	element.dataset.metricTarget = String(targetValue);
+	element.dataset.metricAnimation = String(token);
+	element.classList.remove("sa-metric-pop");
+	void element.offsetWidth;
+	element.classList.add("sa-metric-pop");
+	const startedAt = performance.now();
+	const duration = 560;
+	const draw = (now) => {
+		if (element.dataset.metricAnimation !== String(token)) return;
+		const progress = Math.min(1, (now - startedAt) / duration);
+		const eased = 1 - Math.pow(1 - progress, 3);
+		const value = Math.round(startValue + (targetValue - startValue) * eased);
+		element.textContent = value.toLocaleString();
+		if (progress < 1) requestAnimationFrame(draw);
+	};
+	requestAnimationFrame(draw);
+}
+
 async function loadStats() {
 	try {
 		// System-wide statistics for Super Admin
@@ -1327,6 +1361,9 @@ async function loadStats() {
 		let activeCollegesCount = 0;
 		let totalUsersCount = 0;
 		let collegeAdminsCount = 0;
+		let studentsCount = 0;
+		let facultyCount = 0;
+		const departmentNames = new Set();
 		let pendingApprovalsCount = 0;
 
 		// Load colleges data
@@ -1354,6 +1391,11 @@ async function loadStats() {
 				}
 
 				totalUsersCount++;
+				if (role === "student") studentsCount++;
+				if (["faculty", "incharge", "hod"].includes(role)) facultyCount++;
+				if (typeof user.department === "string" && user.department.trim()) {
+					departmentNames.add(user.department.trim().toLocaleLowerCase());
+				}
 
 				// Active colleges = colleges that have at least one user (currently using the system)
 				if (user.collegeId) {
@@ -1396,17 +1438,15 @@ async function loadStats() {
 			console.warn("Could not load permission requests:", err);
 		}
 
-		// Update main statistics cards
-		safeSet(totalColleges, totalCollegesCount);
-		safeSet(activeColleges, activeCollegesCount);
-		safeSet(totalSystemUsers, totalUsersCount);
-		safeSet(totalCollegeAdmins, collegeAdminsCount);
-		safeSet(pendingCount, pendingApprovalsCount);
-
-		// Calculate system health percentage
-		const healthPercentage = totalCollegesCount > 0 ?
-			Math.round((activeCollegesCount / totalCollegesCount) * 100) : 100;
-		safeSet(systemHealthPercent, `${healthPercentage}%`);
+		// Animate the live Firestore totals into the overview cards.
+		animateSuperAdminMetric(totalColleges, totalCollegesCount);
+		animateSuperAdminMetric(activeColleges, activeCollegesCount);
+		animateSuperAdminMetric(totalSystemUsers, totalUsersCount);
+		animateSuperAdminMetric(totalCollegeAdmins, collegeAdminsCount);
+		animateSuperAdminMetric(totalStudentsMetric, studentsCount);
+		animateSuperAdminMetric(totalFacultyMetric, facultyCount);
+		animateSuperAdminMetric(totalDepartmentsMetric, departmentNames.size);
+		animateSuperAdminMetric(pendingCount, pendingApprovalsCount);
 
 		// Load recent system activity (today only; clears for next day)
 		await loadSystemActivity();
@@ -2032,9 +2072,9 @@ async function loadHomeWidgets(totalCollegesCountArg) {
 			
 			// Update the new glance summary blocks
 			const pendingSetupCount = collegeList.filter(c => !(c.gpsSettings && c.settings)).length;
-			safeSet(document.getElementById("glanceActiveColleges"), activeSet.size);
-			safeSet(document.getElementById("glancePendingSetup"), pendingSetupCount);
-			safeSet(document.getElementById("glanceTotalUsers"), Object.values(usersByCollege).reduce((a, b) => a + b, 0));
+			animateSuperAdminMetric(document.getElementById("glanceActiveColleges"), activeSet.size);
+			animateSuperAdminMetric(document.getElementById("glancePendingSetup"), pendingSetupCount);
+			animateSuperAdminMetric(document.getElementById("glanceTotalUsers"), Object.values(usersByCollege).reduce((a, b) => a + b, 0));
 
 			saCollegesBody.querySelectorAll(".link[data-sec]").forEach(el => {
 				el.onclick = () => showSection(el.getAttribute("data-sec"));

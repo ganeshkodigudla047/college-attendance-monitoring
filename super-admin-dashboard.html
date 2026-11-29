@@ -3,6 +3,7 @@
 
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Super Admin Dashboard</title>
 	<link rel="stylesheet" href="super-admin-dashboard.css?v=20260318">
 	<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
@@ -1004,10 +1005,12 @@
 			background: transparent !important;
 		}
 	</style>
-  <link rel="stylesheet" href="campusflow.css?v=20261129">
+	<link rel="stylesheet" href="campusflow.css?v=20261129">
+	<link rel="stylesheet" href="super-admin-command.css?v=20261129">
+	<link rel="stylesheet" href="role-dashboard-theme.css?v=20261129">
 </head>
 
-<body>
+<body class="superadmin-workspace">
 
 	<!-- Loading Screen -->
 	<div id="loadingScreen" class="loading-overlay">
@@ -1062,6 +1065,10 @@
 					<line x1="4" y1="18" x2="20" y2="18"></line>
 				</svg>
 			</button>
+			<div class="sa-command-title">
+				<span>GLOBAL OPERATIONS</span>
+				<strong>System command center</strong>
+			</div>
 		</div>
 
 		<div class="header-center">
@@ -1105,18 +1112,29 @@
 
 
 	<nav id="sidebar" class="sidebar show">
+		<div class="sa-sidebar-brand">
+			<span class="sa-brand-mark">CF</span>
+			<span><strong>CampusFlow</strong><small>SUPER ADMIN CONSOLE</small></span>
+		</div>
 		<ul>
+			<li class="sa-nav-label">OVERVIEW</li>
 			<li data-sec="home" data-icon="✨" class="active"><span>Dashboard</span></li>
+			<li class="sa-nav-label">REVIEW</li>
 			<li data-sec="approvals" data-icon="✅"><span>Approvals</span></li>
+			<li class="sa-nav-label">PEOPLE</li>
 			<li data-sec="adminlist" data-icon="👨‍💼"><span>Admin Directory</span></li>
+			<li class="sa-nav-label">USERS &amp; INSTITUTIONS</li>
 			<li data-sec="collegelist" data-icon="🏫"><span>College Directory</span></li>
 			<li data-sec="userlist" data-icon="👥"><span>User Categories</span></li>
 			<li data-sec="invite" data-icon="🔑"><span>System Access & Invitations</span></li>
+			<li class="sa-nav-label">ATTENDANCE & ACTIVITY</li>
 			<li data-sec="attendance" data-icon="📊"><span>Attendance</span></li>
+			<li class="sa-nav-label">ADMINISTRATION</li>
 			<li data-sec="profile" data-icon="👤"><span>My Profile</span></li>
 			<li data-sec="messages" data-icon="💬"><span>Messages</span></li>
 			<li id="collegeManagementLink" data-icon="🏢"><span>College Management</span></li>
 			<li id="migrationLink" data-icon="🔄"><span>Multi-College Setup</span></li>
+			<li class="sa-nav-label">SYSTEM CONTROL</li>
 			<li id="settingsToggle" data-icon="⚙️"><span>Settings</span><span class="submenu-arrow">▼</span></li>
 			<div id="settingsSubmenu" class="submenu hidden" aria-hidden="true">
 				<ul>
@@ -1177,6 +1195,12 @@
 	</nav>
 
 	<div id="sidebarOverlay" class="sidebar-overlay"></div>
+	<script>
+		if (window.matchMedia("(max-width: 768px)").matches) {
+			document.getElementById("sidebar")?.classList.remove("show");
+			document.getElementById("sidebarOverlay")?.classList.remove("show");
+		}
+	</script>
 
 
 	<main class="main" role="main">
@@ -1228,14 +1252,24 @@
 					<div class="hint">Registered institutions</div>
 				</div>
 				<div class="sa-stat-card accent-2">
-					<div class="label">Active Colleges</div>
+					<div class="label">Colleges with users</div>
 					<div id="activeColleges" class="value">0</div>
-					<div class="hint">Using system</div>
+					<div class="hint">At least one registered account</div>
 				</div>
 				<div class="sa-stat-card accent-3">
 					<div class="label">Total Users</div>
 					<div id="totalSystemUsers" class="value">0</div>
-					<div class="hint">Across all colleges</div>
+					<div class="hint">College accounts</div>
+				</div>
+				<div class="sa-stat-card accent-7">
+					<div class="label">Registered Students</div>
+					<div id="totalStudents" class="value">0</div>
+					<div class="hint">All student accounts</div>
+				</div>
+				<div class="sa-stat-card accent-8">
+					<div class="label">Faculty &amp; HODs</div>
+					<div id="totalFaculty" class="value">0</div>
+					<div class="hint">Incharges and department leads</div>
 				</div>
 				<div class="sa-stat-card accent-4">
 					<div class="label">College Admins</div>
@@ -1243,14 +1277,14 @@
 					<div class="hint">Managing colleges</div>
 				</div>
 				<div class="sa-stat-card accent-5">
-					<div class="label">Pending</div>
+					<div class="label">Pending approvals</div>
 					<div id="pendingCount" class="value">0</div>
 					<div class="hint">Approvals</div>
 				</div>
 				<div class="sa-stat-card accent-6">
-					<div class="label">System Health</div>
-					<div id="systemHealthPercent" class="value">100%</div>
-					<div class="hint">Overall status</div>
+					<div class="label">Departments represented</div>
+					<div id="totalDepartments" class="value">0</div>
+					<div class="hint">From user profiles</div>
 				</div>
 				<div class="sa-stat-card" style="border-top: 3px solid #22c55e;">
 					<div class="label">🟢 Online Now</div>
@@ -1278,19 +1312,19 @@
 				<!-- Summary Blocks for Colleges -->
 				<div class="sa-colleges-summary-grid">
 					<div class="sa-summary-card">
-						<div class="label">Active Institutions</div>
+						<div class="label">Colleges with users</div>
 						<div id="glanceActiveColleges" class="value">0</div>
-						<div class="trend up">Live Now</div>
+						<div class="trend up">Registered accounts</div>
 					</div>
 					<div class="sa-summary-card">
 						<div class="label">Pending Setup</div>
 						<div id="glancePendingSetup" class="value">0</div>
-						<div class="trend warn">Needs Config</div>
+						<div class="trend warn">Configuration incomplete</div>
 					</div>
 					<div class="sa-summary-card">
-						<div class="label">Total Capacity</div>
+						<div class="label">User accounts</div>
 						<div id="glanceTotalUsers" class="value">0</div>
-						<div class="trend">System Wide</div>
+						<div class="trend">Across colleges</div>
 					</div>
 				</div>
 				<div class="table-responsive">
@@ -2701,6 +2735,7 @@
 	
 	<script type="module" src="super-admin-dashboard.js"></script>
 
+  <script src="campusflow.js?v=20261129"></script>
 </body>
 
 </html>

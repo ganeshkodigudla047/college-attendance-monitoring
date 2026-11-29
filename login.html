@@ -4,17 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+  <title>Sign in to CampusFlow | Smart Campus Management</title>
   <link rel="stylesheet" href="login.css">
   <link rel="stylesheet" href="campusflow.css?v=20261129">
 </head>
 
 <body class="auth-page">
 
-  <div class="container">
-    <h2>Login</h2>
+  <aside class="auth-visual">
+    <div class="auth-visual-brand"><span class="auth-brand-mark">C</span> CAMPUSFLOW <span>SMART CAMPUS MANAGEMENT</span></div>
+    <div class="auth-visual-content">
+      <div class="auth-orbit" aria-hidden="true"><span>CF</span><i></i><b></b></div>
+      <p class="auth-eyebrow">A CLEARER VIEW OF CAMPUS</p>
+      <h1>Your campus,<br><em>in sync.</em></h1>
+      <p class="auth-visual-copy">Attendance, academic operations, and the people who keep learning moving—connected in one secure workspace.</p>
+      <div class="auth-flow" aria-hidden="true"><span>People</span><b>→</b><span>Sessions</span><b>→</b><span>Insights</span></div>
+    </div>
+    <div class="auth-visual-foot">Connected operations for modern education</div>
+  </aside>
 
+  <div class="container">
+    <div class="auth-form-brand"><span>WELCOME BACK</span><p>Sign in to your CampusFlow workspace.</p></div>
+    <h2>Sign in</h2>
+
+    <label for="email">Email address</label>
     <input id="email" type="email" placeholder="Email">
+    <label for="password">Password</label>
     <div class="password-field">
       <input id="password" type="password" placeholder="Password">
       <button type="button" class="password-toggle" data-target="password" aria-label="Show password">👁</button>
@@ -76,5 +91,6 @@
       window.location.href = "index.html";
     };
   </script>
+  <script src="campusflow.js?v=20261129"></script>
 </body>
 </html>

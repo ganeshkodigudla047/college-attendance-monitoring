@@ -4,18 +4,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - College Attendance</title>
+  <title>Join CampusFlow | Smart Campus Management</title>
   <link rel="stylesheet" href="register.css">
   <link rel="stylesheet" href="campusflow.css?v=20261129">
 </head>
 
 <body class="auth-page">
 
+  <aside class="auth-visual auth-visual-register">
+    <div class="auth-visual-brand"><span class="auth-brand-mark">C</span> CAMPUSFLOW <span>SMART CAMPUS MANAGEMENT</span></div>
+    <div class="auth-visual-content">
+      <div class="auth-orbit" aria-hidden="true"><span>CF</span><i></i><b></b></div>
+      <p class="auth-eyebrow">YOUR CAMPUS STARTS HERE</p>
+      <h1>One account.<br><em>More connected.</em></h1>
+      <p class="auth-visual-copy">Set up your profile and join the academic workspace built around your role.</p>
+      <div class="auth-flow" aria-hidden="true"><span>Verify</span><b>→</b><span>Profile</span><b>→</b><span>Connect</span></div>
+    </div>
+    <div class="auth-visual-foot">A thoughtful start to a smarter campus day</div>
+  </aside>
+
   <div class="container registration-container">
     <div class="header">
       <div class="role-badge" id="roleBadge"></div>
       <h2 id="formTitle">Registration</h2>
       <p id="tokenStatus" class="status-msg"></p>
+      <div id="cfRegistrationProgress" class="cf-registration-progress" data-step="1"><span></span><small>Step 1 of 2 · Account setup</small></div>
     </div>
 
     <!-- STEP 1 -->
@@ -152,6 +165,7 @@
       window.location.href = "index.html?skipIntro=1";
     };
   </script>
+  <script src="campusflow.js?v=20261129"></script>
 </body>
 
 </html>

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusFlow - Smart Campus Management</title>
+  <title>CampusFlow | Smart Campus Management</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -2716,15 +2716,19 @@
     <!-- HEADER -->
     <header class="header">
       <div class="header-container">
-        <a href="#" class="logo">
-          <div class="logo-icon">🎓</div>
-          <span>Attendance System</span>
+        <a href="#home" class="logo">
+          <div class="logo-icon">CF</div>
+          <span>CampusFlow</span>
         </a>
         <nav>
           <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#platform">Platform</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a class="nav-get-started" href="#roleSelection" onclick="openModal(); return false;">Get Started</a></li>
           </ul>
         </nav>
       </div>
@@ -2733,13 +2737,13 @@
     <!-- MAIN CONTENT -->
     <main class="main-container">
       <!-- HERO SECTION -->
-      <div class="hero-content">
+      <div class="hero-content" id="home">
         <div class="hero-badge">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 12l2 2 4-4"/>
             <circle cx="12" cy="12" r="9"/>
           </svg>
-          Trusted by Educational Institutions
+          Built for connected campuses
         </div>
         
         <h1 class="hero-title">
@@ -2751,10 +2755,17 @@
           One intelligent platform. Smarter attendance. Connected campuses. Better academic experiences.
         </p>
 
+        <div class="hero-actions">
+          <a class="hero-action-primary" href="#platform">Explore Platform <span aria-hidden="true">↗</span></a>
+          <button class="hero-action-secondary" type="button" onclick="openModal()">Get Started</button>
+          <a class="hero-action-link" href="login.html">Sign In</a>
+          <a class="hero-action-link" href="college-management.html">College Management</a>
+        </div>
+
         <div class="hero-dashboard" aria-label="CampusFlow live attendance dashboard preview">
           <div class="dash-row">
-            <div class="dash-tile"><small>WORKSPACE STATUS</small><strong>Live</strong></div>
-            <div class="dash-tile"><small>ATTENDANCE SIGNAL</small><strong>Connected</strong></div>
+            <div class="dash-tile"><small>OVERVIEW</small><strong>Academic day</strong></div>
+            <div class="dash-tile"><small>SESSIONS</small><strong>Attendance</strong></div>
           </div>
           <div class="dash-chart"></div>
         </div>
@@ -2765,7 +2776,7 @@
             <span class="feature-text">Real-time Analytics</span>
           </div>
           <div class="feature-item">
-            <div class="feature-icon">??</div>
+            <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
             <span class="feature-text">Secure Access</span>
           </div>
           <div class="feature-item">
@@ -2827,6 +2838,28 @@
         </div>
       </div>
     </main>
+
+    <section id="platform" class="platform-section">
+      <div class="section-container">
+        <div class="platform-intro">
+          <p class="platform-kicker">ONE CAMPUS. ONE CLEAR PICTURE.</p>
+          <h2>Campus operations,<br><span>working in concert.</span></h2>
+          <p>Bring daily attendance workflows and the people responsible for them into one connected academic workspace.</p>
+        </div>
+        <div class="platform-flow" aria-label="Attendance workflow: capture, verify, understand">
+          <article><span class="flow-index">01</span><div class="flow-glyph">◎</div><h3>Capture</h3><p>Students record attendance through the college's configured verification flow.</p></article>
+          <div class="flow-connector" aria-hidden="true"></div>
+          <article><span class="flow-index">02</span><div class="flow-glyph">⌁</div><h3>Verify</h3><p>Session rules and available identity checks help keep records accountable.</p></article>
+          <div class="flow-connector" aria-hidden="true"></div>
+          <article><span class="flow-index">03</span><div class="flow-glyph">↗</div><h3>Understand</h3><p>Role-based dashboards turn attendance records into useful academic context.</p></article>
+        </div>
+        <div class="platform-roles">
+          <div><span>FOR LEARNERS</span><strong>A personal view of the academic day.</strong></div>
+          <div><span>FOR EDUCATORS</span><strong>Practical tools for classroom attendance.</strong></div>
+          <div><span>FOR LEADERS</span><strong>College-wide visibility with role-aware access.</strong></div>
+        </div>
+      </div>
+    </section>
 
     <!-- FEATURES SECTION -->
     <section id="features" class="features-section">
@@ -3040,14 +3073,14 @@
             </div>
             <h3 class="feature-card-title">Fast & Reliable</h3>
             <p class="feature-card-description">
-              Lightning-fast performance with 99.9% uptime guarantee, ensuring your attendance system is always available when needed.
+              Clear attendance workflows with role-aware views for students, educators, and campus leaders.
             </p>
             <ul class="feature-list">
               <li>Sub-second response times</li>
               <li>Cloud-based infrastructure</li>
               <li>Automatic scaling</li>
               <li>24/7 system monitoring</li>
-              <li>99.9% uptime guarantee</li>
+              <li>Account-aware access rules</li>
             </ul>
           </div>
 
@@ -3123,32 +3156,32 @@
       <div class="section-container">
         <div class="about-content">
           <div class="about-text">
-            <h2 class="section-title">About Attendance System</h2>
+          <h2 class="section-title">About CampusFlow</h2>
             <p class="about-description">
-              Attendance  System is a comprehensive digital solution designed specifically for educational institutions to streamline attendance management processes. Built with modern technology and user-centric design, our platform serves students, faculty, and administrators with powerful tools for tracking, analyzing, and managing attendance data.
+            CampusFlow connects attendance workflows with the people responsible for them. Students, faculty, and administrators get role-specific tools for recording, reviewing, and managing academic attendance.
             </p>
             
             <div class="about-stats">
               <div class="stat-item">
-                <div class="stat-number">1000+</div>
-                <div class="stat-label">Active Users</div>
+                <div class="stat-number">Students</div>
+                <div class="stat-label">Personal attendance view</div>
               </div>
               <div class="stat-item">
-                <div class="stat-number">500+</div>
-                <div class="stat-label">Institutions</div>
+                <div class="stat-number">Faculty</div>
+                <div class="stat-label">Classroom workflows</div>
               </div>
               <div class="stat-item">
-                <div class="stat-number">99.9%</div>
-                <div class="stat-label">Uptime</div>
+                <div class="stat-number">HOD</div>
+                <div class="stat-label">Department oversight</div>
               </div>
               <div class="stat-item">
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">Support</div>
+                <div class="stat-number">Admin</div>
+                <div class="stat-label">Institution management</div>
               </div>
             </div>
 
             <div class="about-features">
-              <h3>Why Choose Attendance  System?</h3>
+              <h3>Why CampusFlow?</h3>
               <div class="about-feature-list">
                 <div class="about-feature">
                   <span class="about-feature-icon">✅</span>
@@ -3280,6 +3313,13 @@
       </div>
     </section>
 
+    <section class="final-cta">
+      <div class="section-container final-cta-inner">
+        <div><p class="platform-kicker">A BETTER CAMPUS DAY STARTS HERE</p><h2>Bring your campus<br>into focus.</h2></div>
+        <div class="final-cta-actions"><a class="hero-action-primary" href="login.html">Sign in to CampusFlow <span aria-hidden="true">↗</span></a><button class="hero-action-secondary" type="button" onclick="openModal()">Create an account</button></div>
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
       <div class="section-container">
@@ -3289,48 +3329,44 @@
               <div class="logo-icon">🎓</div>
               <span>Attendance System</span>
             </div>
-            <p>Professional attendance management for educational institutions worldwide.</p>
+            <p>Connected attendance workflows for modern academic communities.</p>
           </div>
           
           <div class="footer-links">
             <div class="footer-column">
               <h4>Product</h4>
               <ul>
+                <li><a href="#platform">Platform</a></li>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#demo">Demo</a></li>
-                <li><a href="#integrations">Integrations</a></li>
+                <li><a href="#about">About CampusFlow</a></li>
+                <li><a href="login.html">Sign in</a></li>
               </ul>
             </div>
             
             <div class="footer-column">
               <h4>Support</h4>
               <ul>
-                <li><a href="#help">Help Center</a></li>
-                <li><a href="#documentation">Documentation</a></li>
+                <li><a href="mailto:ganeshkodigudla047@gmail.com">Email support</a></li>
+                <li><a href="#contact">Contact</a></li>
                 <li><a href="#contact">Contact Us</a></li>
-                <li><a href="#status">System Status</a></li>
               </ul>
             </div>
             
             <div class="footer-column">
               <h4>Company</h4>
               <ul>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#careers">Careers</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#press">Press</a></li>
+                <li><a href="college-management.html">College management</a></li>
+                <li><a href="#roleSelection" onclick="openModal(); return false;">Create an account</a></li>
               </ul>
             </div>
           </div>
         </div>
         
         <div class="footer-bottom">
-          <p>&copy; 2026 Attendance System. All rights reserved.</p>
+          <p>&copy; 2026 CampusFlow. Connected campus workflows.</p>
           <div class="footer-legal">
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#terms">Terms of Service</a>
-            <a href="#cookies">Cookie Policy</a>
+            <a href="#contact">Contact</a>
+            <a href="login.html">Sign in</a>
           </div>
         </div>
       </div>
@@ -3386,77 +3422,12 @@
     window.addEventListener('DOMContentLoaded', () => {
       const introOverlay = document.getElementById('introOverlay');
       const mainContent = document.getElementById('mainContent');
-      const morphParticles = document.getElementById('morphParticles');
-      const introStatus = document.querySelector('.intro-status');
       const urlParams = new URLSearchParams(window.location.search);
       const openRegistration = urlParams.get('register') === '1';
-      const skipIntro = urlParams.get('skipIntro') === '1';
       const registrationPromptMessage = sessionStorage.getItem('registrationPromptMessage');
-
-      // Create morphing particles
-      function createMorphParticles() {
-        const particleCount = 50;
-        morphParticles.innerHTML = '';
-        
-        for (let i = 0; i < particleCount; i++) {
-          const particle = document.createElement('div');
-          particle.className = 'particle';
-          particle.style.left = Math.random() * 100 + '%';
-          particle.style.top = Math.random() * 100 + '%';
-          particle.style.animationDelay = Math.random() * 0.5 + 's';
-          morphParticles.appendChild(particle);
-        }
-      }
-
-      function runIntroStatusSequence() {
-        if (!introStatus) return;
-        const steps = [
-          { text: 'Initializing smart modules...', delay: 350 },
-          { text: 'Verifying secure college access...', delay: 1150 },
-          { text: 'Preparing live attendance workspace...', delay: 1950 }
-        ];
-
-        steps.forEach(step => {
-          setTimeout(() => {
-            introStatus.style.opacity = '0';
-            setTimeout(() => {
-              introStatus.textContent = step.text;
-              introStatus.style.opacity = '0.85';
-            }, 120);
-          }, step.delay);
-        });
-      }
-
-      if (skipIntro) {
-        mainContent.classList.add('visible');
-        introOverlay.style.display = 'none';
-        morphParticles.classList.remove('active');
-      } else {
-        runIntroStatusSequence();
-        // Start morphing transition after 3 seconds
-        setTimeout(() => {
-          // Create and show particles
-          createMorphParticles();
-          morphParticles.classList.add('active');
-          
-          // Start morphing the intro elements
-          setTimeout(() => {
-            introOverlay.classList.add('morph-exit');
-          }, 200);
-          
-          // Show main content with smooth fade
-          setTimeout(() => {
-            mainContent.classList.add('visible');
-          }, 500);
-          
-          // Hide particles and intro overlay
-          setTimeout(() => {
-            morphParticles.classList.remove('active');
-            introOverlay.style.display = 'none';
-          }, 2500);
-          
-        }, 3000);
-      }
+      mainContent.classList.add('visible');
+      introOverlay.remove();
+      document.getElementById('morphParticles')?.remove();
 
       // Section animations on scroll
       const observerOptions = {
@@ -3493,16 +3464,12 @@
       });
 
       if (openRegistration) {
-        setTimeout(() => {
-          const modalOverlay = document.getElementById('modalOverlay');
-          if (modalOverlay) {
-            modalOverlay.classList.add('active');
-          }
-          if (registrationPromptMessage) {
-            alert(registrationPromptMessage);
-            sessionStorage.removeItem('registrationPromptMessage');
-          }
-        }, 900);
+        const modalOverlay = document.getElementById('modalOverlay');
+        if (modalOverlay) modalOverlay.classList.add('active');
+        if (registrationPromptMessage) {
+          alert(registrationPromptMessage);
+          sessionStorage.removeItem('registrationPromptMessage');
+        }
       }
     });
 
@@ -3570,6 +3537,7 @@
     }
   </script>
 
+  <script src="campusflow.js?v=20261129"></script>
 </body>
 
 </html>
