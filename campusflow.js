@@ -331,6 +331,7 @@
       window.removeEventListener('campusflow:themechange', scheduleDraw);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('pagehide', onPageHide);
       interactivePreference.removeEventListener?.('change', updateInteractionMode);
       motionPreference.removeEventListener?.('change', updateInteractionMode);
       mobilePreference.removeEventListener?.('change', rebuildField);
@@ -357,7 +358,7 @@
     window.addEventListener('campusflow:themechange', scheduleDraw);
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('pageshow', onPageShow);
-    window.addEventListener('pagehide', onPageHide, { once:true });
+    window.addEventListener('pagehide', onPageHide);
     interactivePreference.addEventListener?.('change', updateInteractionMode);
     motionPreference.addEventListener?.('change', onMotionPreferenceChange);
     mobilePreference.addEventListener?.('change', rebuildField);
