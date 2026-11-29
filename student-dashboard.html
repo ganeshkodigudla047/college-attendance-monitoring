@@ -17,8 +17,9 @@
 	<script type="module" src="student-dashboard.js"></script>
 
 
-  <link rel="stylesheet" href="campusflow.css?v=20261129">
-  <link rel="stylesheet" href="role-dashboard-theme.css?v=20261129">
+  <link rel="stylesheet" href="campusflow.css?v=20261129-circle-particles">
+  <link rel="stylesheet" href="role-dashboard-theme.css?v=20261129-contrast-motion">
+  <link rel="stylesheet" href="student-attendance-terminal.css?v=20261129-contrast-motion">
 </head>
 
 
@@ -75,7 +76,7 @@
 
 		<div class="header-left">
 
-			<button id="menuBtn" class="menu-btn">☰</button>
+			<button id="menuBtn" class="menu-btn">Ã¢ËœÂ°</button>
 
 		</div>
 
@@ -97,7 +98,7 @@
 			<div class="header-clock" id="headerClock">
 				<div class="clock-top">
 					<span id="currentDate">--/--/----</span>
-					&nbsp;•&nbsp;
+					&nbsp;Ã¢â‚¬Â¢&nbsp;
 					<span id="currentTime">--:--:--</span>
 				</div>
 				<div class="clock-bottom" id="currentDay">
@@ -106,7 +107,7 @@
 			</div>
 
 			<div class="notification" id="notificationBtn">
-				<span class="bell-icon">🔔</span>
+				<span class="bell-icon">Ã°Å¸â€â€</span>
 				<span class="notification-badge" id="notificationCount" style="display: none;">0</span>
 				<div id="notificationList" class="notify-list hidden"></div>
 			</div>
@@ -129,19 +130,19 @@
 
 		<ul>
 
-			<li data-icon="🏠" onclick="showPage('homePage')">
+			<li data-icon="Ã°Å¸ÂÂ " onclick="showPage('homePage')">
 				<span>Home</span>
 			</li>
 
-			<li data-icon="✅" onclick="showPage('markPage')">
+			<li data-icon="Ã¢Å“â€¦" onclick="showPage('markPage')">
 				<span>Mark Attendance</span>
 			</li>
 
-			<li data-icon="👤" onclick="showPage('profilePage')">
+			<li data-icon="Ã°Å¸â€˜Â¤" onclick="showPage('profilePage')">
 				<span>Profile</span>
 			</li>
 
-			<li data-icon="📋" onclick="showPage('recordsPage')">
+			<li data-icon="Ã°Å¸â€œâ€¹" onclick="showPage('recordsPage')">
 				<span>Attendance Records</span>
 			</li>
 
@@ -184,8 +185,8 @@
 		<section id="homePage" class="page active">
 
 			<div class="greeting-container">
-				<h2 id="greetingText">Good Morning 👋</h2>
-				<span id="holidayBadge" class="holiday-badge" style="display: none;">🏖️ Holiday</span>
+				<h2 id="greetingText">Good Morning Ã°Å¸â€˜â€¹</h2>
+				<span id="holidayBadge" class="holiday-badge" style="display: none;">Ã°Å¸Ââ€“Ã¯Â¸Â Holiday</span>
 			</div>
 			<div id="sessionRange" class="session-range"></div>
 
@@ -339,26 +340,51 @@
 		<!-- MARK ATTENDANCE -->
 
 		<section id="markPage" class="page">
+			<header class="attendance-terminal-header">
+				<div class="attendance-terminal-copy">
+					<div class="attendance-terminal-kicker">SECURE CHECK-IN <span></span> PERSONAL ATTENDANCE</div>
+					<h1>Smart Attendance Terminal</h1>
+					<p>Verify your identity and location to record attendance for the active session.</p>
+				</div>
+				<div class="attendance-terminal-live">
+					<span class="attendance-live-dot"></span>
+					<div><strong id="terminalSessionState">Checking session</strong><small><span id="terminalDate">--</span> Ã‚Â· <span id="terminalClock">--:--:--</span></small></div>
+				</div>
+			</header>
+
+			<div class="attendance-terminal-context" aria-label="Your attendance context">
+				<div class="terminal-context-item"><span>DEPARTMENT</span><strong id="terminalDepartment">LoadingÃ¢â‚¬Â¦</strong></div>
+				<div class="terminal-context-item"><span>ACADEMIC YEAR</span><strong id="terminalAcademicYear">Ã¢â‚¬â€</strong></div>
+				<div class="terminal-context-item"><span>ACTIVE SESSION</span><strong id="terminalActiveSession">CheckingÃ¢â‚¬Â¦</strong></div>
+				<div class="terminal-context-item terminal-context-progress">
+					<div class="terminal-progress-ring" id="verificationProgressRing" role="progressbar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="verificationProgressValue">0%</span></div>
+					<div><span>VERIFICATION</span><strong id="verificationProgressLabel">2 steps required</strong></div>
+				</div>
+			</div>
+			<div class="attendance-session-snapshot" aria-label="Today's attendance status">
+				<div><span>FORENOON</span><strong id="terminalFnStatus">CheckingÃ¢â‚¬Â¦</strong></div>
+				<div><span>AFTERNOON</span><strong id="terminalAnStatus">CheckingÃ¢â‚¬Â¦</strong></div>
+				<div><span>OVERALL ATTENDANCE</span><strong id="terminalAttendanceRate">--</strong></div>
+			</div>
 
 			<div class="center-container">
 
 				<div class="attendance-box">
 
-					<h2>
-						Mark Attendance
-					</h2>
-
-					<p>
-						Session:
-						<span id="sessionText">
-							FN
-						</span>
-					</p>
+					<div class="attendance-box-heading">
+						<div><span class="attendance-section-kicker">IDENTITY CHECK</span><h2>Complete verification</h2></div>
+						<div class="attendance-session-chip"><span>SESSION</span><strong id="sessionText">FN</strong></div>
+					</div>
+					<p class="attendance-box-intro">Your check-in is tied to your account. Complete the required checks before submitting.</p>
 
 					<div class="mark-session-box">
+						<div class="mark-session-meta"><span class="attendance-live-dot"></span><span>SESSION WINDOW</span></div>
 						<div id="markSessionName" class="mark-session-name">--</div>
 						<div id="markTimeLeft" class="mark-time-left">--:--:-- left</div>
 					</div>
+
+					<div class="verification-progress-copy"><span>Verification progress</span><strong id="verificationProgressText">0 of 2 checks complete</strong></div>
+					<div class="verification-progress-track" role="progressbar" id="verificationProgressBar" aria-label="Verification progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="verificationProgressFill"></span></div>
 
 					<div class="verification-steps">
 						<!-- Step 1: GPS Verification -->
@@ -369,7 +395,7 @@
 								<span id="gpsStatus" class="step-status">Pending</span>
 							</div>
 							<div id="gpsMessage" class="step-message">Verifying your location...</div>
-							<button id="gpsPermissionBtn" class="permission-btn" style="display:none;">📍 Grant Location
+							<button id="gpsPermissionBtn" class="permission-btn" style="display:none;">Ã°Å¸â€œÂ Grant Location
 								Access</button>
 						</div>
 
@@ -381,7 +407,7 @@
 								<span id="faceStatus" class="step-status">Locked</span>
 							</div>
 							<div id="faceMessage" class="step-message">Complete location verification first</div>
-							<button id="facePermissionBtn" class="permission-btn" style="display:none;">📹 Grant Camera
+							<button id="facePermissionBtn" class="permission-btn" style="display:none;">Ã°Å¸â€œÂ¹ Grant Camera
 								Access</button>
 							<div id="faceTrials" class="face-trials" style="display:none;">
 								<span>Attempts: <span id="faceTrialCount">3</span>/3</span>
@@ -397,18 +423,34 @@
 								<span id="manualStatus" class="step-status">Locked</span>
 							</div>
 							<div id="manualMessage" class="step-message">Manual approval required</div>
-							<button id="manualRequestBtn" class="request-btn" style="display:none;">📋 Request Manual
+							<textarea id="manualReasonInput" class="manual-reason-input" maxlength="240" placeholder="Briefly explain why you need manual verification" aria-label="Reason for manual attendance verification" style="display:none;"></textarea>
+							<button id="manualRequestBtn" class="request-btn" style="display:none;">Ã°Å¸â€œâ€¹ Request Manual
 								Approval</button>
 						</div>
 					</div>
 
 					<button id="markBtn" class="mark-btn-main" style="display:none;">
-						✓ Mark Attendance
+						Ã¢Å“â€œ Mark Attendance
 					</button>
+					<div id="attendanceSubmitSuccess" class="attendance-submit-success hidden" role="status" aria-live="polite">
+						<span class="attendance-success-icon" aria-hidden="true">Ã¢Å“â€œ</span><div><strong>Attendance recorded</strong><span id="attendanceSuccessMessage">Your attendance was saved successfully.</span></div>
+					</div>
+					<div id="attendanceSubmissionError" class="attendance-submission-error hidden" role="alert"></div>
 
 				</div>
 
 			</div>
+
+			<dialog id="attendanceConfirmDialog" class="attendance-confirm-dialog" aria-labelledby="attendanceConfirmTitle">
+				<div class="attendance-dialog-mark" aria-hidden="true">Ã¢Å“â€œ</div>
+				<div class="attendance-terminal-kicker">FINAL CHECK</div>
+				<h2 id="attendanceConfirmTitle">Submit your attendance?</h2>
+				<p id="attendanceConfirmMessage">Confirm your verified check-in for the active session.</p>
+				<div class="attendance-dialog-actions">
+					<button type="button" id="cancelAttendanceSubmit" class="attendance-dialog-cancel">Review checks</button>
+					<button type="button" id="confirmAttendanceSubmit" class="attendance-dialog-confirm">Confirm &amp; submit</button>
+				</div>
+			</dialog>
 
 		</section>
 
@@ -422,7 +464,7 @@
 						<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDIxdi0yYTRgNCAwIDAgMC00LTRoLTRhNCA0IDAgMCAwLTQgNHYyIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSI3IiByPSI0Ii8+PC9zdmc+"
 							alt="" id="profilePagePhoto" class="profile-img-v2" />
 						<button id="reqPhotoBtn" class="req-edit-btn req-photo-btn-v2" data-field="photo"
-							data-label="Profile Photo">📷</button>
+							data-label="Profile Photo">Ã°Å¸â€œÂ·</button>
 					</div>
 				</div>
 				<div id="photoUnlockedArea" class="unlocked-area-premium hidden">
@@ -489,7 +531,7 @@
 					<!-- Face Re-Registration (shown only when super admin enables it) -->
 					<div id="faceReregisterSection" style="display:none; margin-top:20px; padding:18px 20px; border-radius:14px; border:1px solid rgba(255,255,255,0.15);">
 						<div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-							<span style="font-size:1.5rem;">🤳</span>
+							<span style="font-size:1.5rem;">Ã°Å¸Â¤Â³</span>
 							<div>
 								<div style="font-weight:700; font-size:15px;">Re-Register Face</div>
 								<div style="font-size:12px; opacity:0.65; margin-top:2px;">Update your face for attendance verification. Face the camera clearly in good lighting.</div>
@@ -498,9 +540,9 @@
 						<video id="faceReregVideo" autoplay muted playsinline style="display:none; width:100%; max-width:320px; border-radius:10px; margin-bottom:10px;"></video>
 						<div id="faceReregMsg" style="font-size:13px; margin-bottom:10px; opacity:0.8;"></div>
 						<div style="display:flex; gap:10px; flex-wrap:wrap;">
-							<button id="faceReregStartBtn" type="button" style="padding:10px 20px; border-radius:8px; border:none; background:#3b82f6; color:#fff; font-weight:700; cursor:pointer;">📷 Start Camera</button>
-							<button id="faceReregCaptureBtn" type="button" style="display:none; padding:10px 20px; border-radius:8px; border:none; background:#10b981; color:#fff; font-weight:700; cursor:pointer;">✅ Capture & Save</button>
-							<button id="faceReregCancelBtn" type="button" style="display:none; padding:10px 20px; border-radius:8px; border:1.5px solid rgba(239,68,68,0.5); background:transparent; color:#fca5a5; font-weight:700; cursor:pointer;">✕ Cancel</button>
+							<button id="faceReregStartBtn" type="button" style="padding:10px 20px; border-radius:8px; border:none; background:#3b82f6; color:#fff; font-weight:700; cursor:pointer;">Ã°Å¸â€œÂ· Start Camera</button>
+							<button id="faceReregCaptureBtn" type="button" style="display:none; padding:10px 20px; border-radius:8px; border:none; background:#10b981; color:#fff; font-weight:700; cursor:pointer;">Ã¢Å“â€¦ Capture & Save</button>
+							<button id="faceReregCancelBtn" type="button" style="display:none; padding:10px 20px; border-radius:8px; border:1.5px solid rgba(239,68,68,0.5); background:transparent; color:#fca5a5; font-weight:700; cursor:pointer;">Ã¢Å“â€¢ Cancel</button>
 						</div>
 					</div>
 				</div>
@@ -510,7 +552,7 @@
 					<div class="request-modal-content" style="max-width: 450px;">
 						<h3 id="modalTitle"
 							style="margin-top: 0; color: #1e293b; display: flex; align-items: center; gap: 8px;">
-							🛡️ Approval Required
+							Ã°Å¸â€ºÂ¡Ã¯Â¸Â Approval Required
 						</h3>
 						<p id="modalDesc" style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
 							Please review or update the details below. This request will be sent to Admin/HOD for
@@ -790,7 +832,7 @@
 		});
 	</script>
 
-  <script src="campusflow.js?v=20261129"></script>
+  <script src="campusflow.js?v=20261129-circle-particles"></script>
 </body>
 
 </html>
@@ -799,7 +841,7 @@
 <div id="navConfirmModal" class="nav-modal hidden">
 	<div class="modal-content">
 		<h3 id="modalTitle">Confirm Navigation</h3>
-		<p id="modalMessage">You are navigating away — this will sign you out. Continue?</p>
+		<p id="modalMessage">You are navigating away Ã¢â‚¬â€ this will sign you out. Continue?</p>
 		<div class="modal-actions">
 			<button id="modalCancel" class="btn btn-secondary">Cancel</button>
 			<button id="modalConfirm" class="btn btn-primary">Yes, Sign Out</button>
@@ -811,16 +853,16 @@
 <div id="photoUpdateModal" class="overlay hidden">
 	<div class="modal" style="max-width: 400px;">
 		<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-			<h3 style="margin: 0;">📷 Update Profile Photo</h3>
+			<h3 style="margin: 0;">Ã°Å¸â€œÂ· Update Profile Photo</h3>
 			<button id="closePhotoModal"
-				style="background:none; border:none; font-size: 24px; cursor:pointer; color: #64748b;">✕</button>
+				style="background:none; border:none; font-size: 24px; cursor:pointer; color: #64748b;">Ã¢Å“â€¢</button>
 		</div>
 
 		<!-- Approval Warning -->
 		<div
 			style="background: #fef3c7; border: 2px solid #fbbf24; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
 			<div style="display: flex; align-items: start; gap: 12px; margin-bottom: 12px;">
-				<span style="font-size: 24px;">⚠️</span>
+				<span style="font-size: 24px;">Ã¢Å¡Â Ã¯Â¸Â</span>
 				<div>
 					<div style="font-weight: 700; color: #92400e; margin-bottom: 4px;">Approval Required</div>
 					<div style="font-size: 14px; color: #78350f; line-height: 1.5;">
@@ -837,7 +879,7 @@
 		<div id="photoSelectionArea" style="display: none;">
 			<div id="photoApprovalTimer"
 				style="background: #dcfce7; border: 2px solid #10b981; border-radius: 10px; padding: 12px; margin-bottom: 16px; text-align: center; display: none;">
-				<div style="font-weight: 700; color: #065f46; margin-bottom: 4px;">✅ Approved - Upload Now!</div>
+				<div style="font-weight: 700; color: #065f46; margin-bottom: 4px;">Ã¢Å“â€¦ Approved - Upload Now!</div>
 				<div id="photoTimerText" style="font-size: 14px; color: #047857;">Expires in 05:00</div>
 			</div>
 
@@ -846,7 +888,7 @@
 					style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #f1f5f9; display: none;">
 				<div id="photoPlaceholder"
 					style="width: 150px; height: 150px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; margin: 0 auto; border: 2px dashed #cbd5e1;">
-					<span style="font-size: 48px; color: #94a3b8;">📷</span>
+					<span style="font-size: 48px; color: #94a3b8;">Ã°Å¸â€œÂ·</span>
 				</div>
 			</div>
 

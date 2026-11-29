@@ -122,11 +122,11 @@
             transition: width 0.3s ease;
         }
     </style>
-  <link rel="stylesheet" href="campusflow.css?v=20261129">
+  <link rel="stylesheet" href="campusflow.css?v=20261129-circle-particles">
 </head>
 <body>
     <div class="container">
-        <h1>⚠️ Multi-College Migration</h1>
+        <h1>Ã¢Å¡Â Ã¯Â¸Â Multi-College Migration</h1>
         
         <div class="warning">
             <strong>WARNING:</strong> This migration will permanently modify your database structure. 
@@ -197,7 +197,7 @@
         // Check authentication
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
-                logMessage("❌ Please login first");
+                logMessage("Ã¢ÂÅ’ Please login first");
                 return;
             }
             
@@ -206,11 +206,11 @@
             // Check if user is admin
             const userDoc = await getDoc(doc(db, "users", user.uid));
             if (!userDoc.exists() || !["admin", "principal", "superadmin"].includes(userDoc.data().role)) {
-                logMessage("❌ Admin privileges required");
+                logMessage("Ã¢ÂÅ’ Admin privileges required");
                 return;
             }
             
-            logMessage("✅ Authentication successful");
+            logMessage("Ã¢Å“â€¦ Authentication successful");
         });
 
         // Enable migration button when all checkboxes are checked
@@ -227,9 +227,9 @@
             logMessage("Testing database connection...");
             try {
                 const usersSnap = await getDocs(collection(db, "users"));
-                logMessage(`✅ Connection successful. Found ${usersSnap.size} users.`);
+                logMessage(`Ã¢Å“â€¦ Connection successful. Found ${usersSnap.size} users.`);
             } catch (error) {
-                logMessage(`❌ Connection failed: ${error.message}`);
+                logMessage(`Ã¢ÂÅ’ Connection failed: ${error.message}`);
             }
         });
 
@@ -245,7 +245,7 @@
             try {
                 await runMigration();
             } catch (error) {
-                logMessage(`❌ Migration failed: ${error.message}`);
+                logMessage(`Ã¢ÂÅ’ Migration failed: ${error.message}`);
             }
         });
 
@@ -262,7 +262,7 @@
         }
 
         async function runMigration() {
-            logMessage("🚀 Starting multi-college migration...");
+            logMessage("Ã°Å¸Å¡â‚¬ Starting multi-college migration...");
             
             let defaultCollegeId;
             
@@ -271,14 +271,14 @@
                 updateProgress(10, "Creating default college...");
                 logMessage("Step 1: Creating default college...");
                 defaultCollegeId = await createDefaultCollege();
-                logMessage(`✅ Default college created: ${defaultCollegeId}`);
+                logMessage(`Ã¢Å“â€¦ Default college created: ${defaultCollegeId}`);
                 updateProgress(20, "Default college created");
                 
                 // Step 2: Migrate users (50%)
                 updateProgress(30, "Migrating users...");
                 logMessage("Step 2: Migrating users...");
                 await migrateUsers(defaultCollegeId);
-                logMessage("✅ Users migrated successfully");
+                logMessage("Ã¢Å“â€¦ Users migrated successfully");
                 updateProgress(50, "Users migrated");
                 
                 // Step 3: Migrate collections (90%)
@@ -302,9 +302,9 @@
                     
                     try {
                         await migrateCollection(collectionName, defaultCollegeId);
-                        logMessage(`✅ ${collectionName} migrated successfully`);
+                        logMessage(`Ã¢Å“â€¦ ${collectionName} migrated successfully`);
                     } catch (error) {
-                        logMessage(`⚠️ Failed to migrate ${collectionName}: ${error.message}`);
+                        logMessage(`Ã¢Å¡Â Ã¯Â¸Â Failed to migrate ${collectionName}: ${error.message}`);
                     }
                     
                     collectionProgress += progressPerCollection;
@@ -312,7 +312,7 @@
                 
                 // Complete (100%)
                 updateProgress(100, "Migration completed successfully!");
-                logMessage("🎉 Migration completed successfully!");
+                logMessage("Ã°Å¸Å½â€° Migration completed successfully!");
                 logMessage(`Default college ID: ${defaultCollegeId}`);
                 logMessage("Next steps:");
                 logMessage("1. Update the default college information");
@@ -323,7 +323,7 @@
                 const successDiv = document.createElement('div');
                 successDiv.className = 'success';
                 successDiv.innerHTML = `
-                    <h3>✅ Migration Successful!</h3>
+                    <h3>Ã¢Å“â€¦ Migration Successful!</h3>
                     <p>Your system now supports multiple colleges. You can:</p>
                     <ul>
                         <li><a href="college-management.html">Manage colleges</a></li>
@@ -335,12 +335,12 @@
                 
             } catch (error) {
                 updateProgress(0, "Migration failed");
-                logMessage(`❌ Migration failed: ${error.message}`);
+                logMessage(`Ã¢ÂÅ’ Migration failed: ${error.message}`);
                 
                 if (error.message.includes('permissions') || error.message.includes('Missing or insufficient permissions')) {
-                    logMessage("💡 This looks like a Firestore rules issue.");
+                    logMessage("Ã°Å¸â€™Â¡ This looks like a Firestore rules issue.");
                     logMessage("Please update your Firestore rules first:");
-                    logMessage("1. Go to Firebase Console → Firestore → Rules");
+                    logMessage("1. Go to Firebase Console Ã¢â€ â€™ Firestore Ã¢â€ â€™ Rules");
                     logMessage("2. Copy rules from firestore.rules file");
                     logMessage("3. Paste and publish the rules");
                     logMessage("4. Then try migration again");
@@ -348,11 +348,11 @@
                     const rulesDiv = document.createElement('div');
                     rulesDiv.className = 'warning';
                     rulesDiv.innerHTML = `
-                        <h3>⚠️ Firestore Rules Update Required</h3>
+                        <h3>Ã¢Å¡Â Ã¯Â¸Â Firestore Rules Update Required</h3>
                         <p>The migration failed due to insufficient permissions. Please:</p>
                         <ol>
                             <li>Go to <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a></li>
-                            <li>Navigate to Firestore Database → Rules</li>
+                            <li>Navigate to Firestore Database Ã¢â€ â€™ Rules</li>
                             <li>Copy the rules from the <code>firestore.rules</code> file</li>
                             <li>Paste and publish the new rules</li>
                             <li>Come back and try migration again</li>
@@ -523,6 +523,6 @@
         window.logMessage = logMessage;
         window.updateProgress = updateProgress;
     </script>
-  <script src="campusflow.js?v=20261129"></script>
+  <script src="campusflow.js?v=20261129-circle-particles"></script>
 </body>
 </html>

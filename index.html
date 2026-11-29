@@ -1526,7 +1526,7 @@
     }
 
     .feature-list li::before {
-      content: '✓';
+      content: 'âœ“';
       position: absolute;
       left: 0;
       color: var(--success);
@@ -2678,7 +2678,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="campusflow.css?v=20261129">
+  <link rel="stylesheet" href="campusflow.css?v=20261129-circle-particles">
 </head>
 
 <body>
@@ -2693,7 +2693,7 @@
         <div class="logo-ring ring-outer"></div>
         <div class="logo-ring ring-middle"></div>
         <div class="logo-ring ring-inner"></div>
-        <div class="logo-center">🎓</div>
+        <div class="logo-center">ðŸŽ“</div>
       </div>
       <h1 class="intro-title">Welcome to the Future</h1>
       <p class="intro-subtitle">Smart Attendance Tracking Powered by Innovation</p>
@@ -2756,10 +2756,19 @@
         </p>
 
         <div class="hero-actions">
-          <a class="hero-action-primary" href="#platform">Explore Platform <span aria-hidden="true">↗</span></a>
-          <button class="hero-action-secondary" type="button" onclick="openModal()">Get Started</button>
-          <a class="hero-action-link" href="login.html">Sign In</a>
-          <a class="hero-action-link" href="college-management.html">College Management</a>
+          <a class="landing-auth-action landing-auth-action-primary" href="login.html" onclick="goLogin(); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+            <span><strong>Sign In</strong><small>Access your dashboard</small></span>
+          </a>
+          <button class="landing-auth-action landing-auth-action-secondary" type="button" onclick="openModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
+            <span><strong>Get Started</strong><small>Create your account</small></span>
+          </button>
+        </div>
+
+        <div class="hero-secondary-links">
+          <a href="#platform">Explore the platform <span aria-hidden="true">â†—</span></a>
+          <a href="college-management.html">College Management</a>
         </div>
 
         <div class="hero-dashboard" aria-label="CampusFlow live attendance dashboard preview">
@@ -2772,71 +2781,20 @@
 
         <div class="features-grid">
           <div class="feature-item">
-            <div class="feature-icon">📊</div>
-            <span class="feature-text">Real-time Analytics</span>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/><path d="M16 9h3v3"/></svg></div>
+            <div><strong class="feature-text">High Performance</strong><small>Fast, reliable attendance operations.</small></div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <span class="feature-text">Secure Access</span>
+            <div class="feature-icon feature-icon-secure" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div><strong class="feature-text">Secure Access</strong><small>Protected role-based access.</small></div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon">📱</div>
-            <span class="feature-text">Mobile Friendly</span>
-          </div>
-          <div class="feature-item">
-            <div class="feature-icon">⚡</div>
-            <span class="feature-text">Fast & Reliable</span>
+            <div class="feature-icon feature-icon-campus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/><path d="M2 21h20"/></svg></div>
+            <div><strong class="feature-text">Multi-College Support</strong><small>Unified management across colleges.</small></div>
           </div>
         </div>
       </div>
 
-      <!-- AUTH CARD -->
-      <div class="auth-card">
-        <div class="auth-header">
-          <div class="auth-icon">🛡️</div>
-          <h2 class="auth-title">Get Started</h2>
-          <p class="auth-subtitle">Access your dashboard or create a new account</p>
-        </div>
-
-        <div class="auth-buttons">
-          <button class="btn btn-primary" onclick="goLogin()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <polyline points="10 17 15 12 10 7"/>
-              <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
-            Sign In to Dashboard
-          </button>
-          
-          <div class="divider">
-            <span>or</span>
-          </div>
-          
-          <button class="btn btn-secondary" onclick="openModal()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="8.5" cy="7" r="4"/>
-              <line x1="20" y1="8" x2="20" y2="14"/>
-              <line x1="23" y1="11" x2="17" y2="11"/>
-            </svg>
-            Create New Account
-          </button>
-          
-          <div class="divider">
-            <span>Multi-College System</span>
-          </div>
-          
-          <button class="btn" onclick="window.location.href='college-management.html'" 
-                  style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 21h18"/>
-              <path d="M5 21V7l8-4v18"/>
-              <path d="M19 21V11l-6-4"/>
-            </svg>
-            College Management
-          </button>
-        </div>
-      </div>
     </main>
 
     <section id="platform" class="platform-section">
@@ -2847,11 +2805,11 @@
           <p>Bring daily attendance workflows and the people responsible for them into one connected academic workspace.</p>
         </div>
         <div class="platform-flow" aria-label="Attendance workflow: capture, verify, understand">
-          <article><span class="flow-index">01</span><div class="flow-glyph">◎</div><h3>Capture</h3><p>Students record attendance through the college's configured verification flow.</p></article>
+          <article><span class="flow-index">01</span><div class="flow-glyph">â—Ž</div><h3>Capture</h3><p>Students record attendance through the college's configured verification flow.</p></article>
           <div class="flow-connector" aria-hidden="true"></div>
-          <article><span class="flow-index">02</span><div class="flow-glyph">⌁</div><h3>Verify</h3><p>Session rules and available identity checks help keep records accountable.</p></article>
+          <article><span class="flow-index">02</span><div class="flow-glyph">âŒ</div><h3>Verify</h3><p>Session rules and available identity checks help keep records accountable.</p></article>
           <div class="flow-connector" aria-hidden="true"></div>
-          <article><span class="flow-index">03</span><div class="flow-glyph">↗</div><h3>Understand</h3><p>Role-based dashboards turn attendance records into useful academic context.</p></article>
+          <article><span class="flow-index">03</span><div class="flow-glyph">â†—</div><h3>Understand</h3><p>Role-based dashboards turn attendance records into useful academic context.</p></article>
         </div>
         <div class="platform-roles">
           <div><span>FOR LEARNERS</span><strong>A personal view of the academic day.</strong></div>
@@ -3055,7 +3013,7 @@
             </ul>
           </div>
 
-          <!-- Fast & Reliable -->
+          <!-- High Performance -->
           <div class="feature-card">
             <div class="feature-card-icon speed-3d-icon">
               <div class="lightning-container">
@@ -3071,7 +3029,7 @@
                 </div>
               </div>
             </div>
-            <h3 class="feature-card-title">Fast & Reliable</h3>
+            <h3 class="feature-card-title">High Performance</h3>
             <p class="feature-card-description">
               Clear attendance workflows with role-aware views for students, educators, and campus leaders.
             </p>
@@ -3184,19 +3142,19 @@
               <h3>Why CampusFlow?</h3>
               <div class="about-feature-list">
                 <div class="about-feature">
-                  <span class="about-feature-icon">✅</span>
+                  <span class="about-feature-icon">âœ…</span>
                   <span>Easy to use interface for all user types</span>
                 </div>
                 <div class="about-feature">
-                  <span class="about-feature-icon">✅</span>
+                  <span class="about-feature-icon">âœ…</span>
                   <span>Scalable solution for institutions of any size</span>
                 </div>
                 <div class="about-feature">
-                  <span class="about-feature-icon">✅</span>
+                  <span class="about-feature-icon">âœ…</span>
                   <span>Comprehensive data security and privacy</span>
                 </div>
                 <div class="about-feature">
-                  <span class="about-feature-icon">✅</span>
+                  <span class="about-feature-icon">âœ…</span>
                   <span>Regular updates and feature enhancements</span>
                 </div>
               </div>
@@ -3206,7 +3164,7 @@
           <div class="about-visual">
             <div class="about-card">
               <div class="about-card-header">
-                <div class="about-card-icon">🎓</div>
+                <div class="about-card-icon">ðŸŽ“</div>
                 <h4>Our Mission</h4>
               </div>
               <p>To revolutionize attendance management in educational institutions through innovative technology and user-friendly design.</p>
@@ -3214,7 +3172,7 @@
             
             <div class="about-card">
               <div class="about-card-header">
-                <div class="about-card-icon">🚀</div>
+                <div class="about-card-icon">ðŸš€</div>
                 <h4>Our Vision</h4>
               </div>
               <p>To become the leading platform for educational data management, empowering institutions worldwide with smart solutions.</p>
@@ -3222,7 +3180,7 @@
             
             <div class="about-card">
               <div class="about-card-header">
-                <div class="about-card-icon">💡</div>
+                <div class="about-card-icon">ðŸ’¡</div>
                 <h4>Our Values</h4>
               </div>
               <p>Innovation, reliability, security, and user satisfaction are at the core of everything we do.</p>
@@ -3243,28 +3201,28 @@
         <div class="contact-content">
           <div class="contact-info">
             <div class="contact-card">
-              <div class="contact-icon">📧</div>
+              <div class="contact-icon">ðŸ“§</div>
               <h4>Email Support</h4>
               <p>ganeshkodigudla047@gmail.com</p>
               <span class="contact-note">Response within 24 hours</span>
             </div>
             
             <div class="contact-card">
-              <div class="contact-icon">📞</div>
+              <div class="contact-icon">ðŸ“ž</div>
               <h4>Phone Support</h4>
               <p>+91 9849817764</p>
               <span class="contact-note">Mon-Fri, 9AM-6PM EST</span>
             </div>
             
             <div class="contact-card">
-              <div class="contact-icon">💬</div>
+              <div class="contact-icon">ðŸ’¬</div>
               <h4>Live Chat</h4>
               <p>Available 24/7</p>
               <span class="contact-note">Instant support</span>
             </div>
             
             <div class="contact-card">
-              <div class="contact-icon">📍</div>
+              <div class="contact-icon">ðŸ“</div>
               <h4>Office Address</h4>
               <p>avanthi institute of engineering and technology</p>
               <span class="contact-note">Visit us anytime</span>
@@ -3316,7 +3274,7 @@
     <section class="final-cta">
       <div class="section-container final-cta-inner">
         <div><p class="platform-kicker">A BETTER CAMPUS DAY STARTS HERE</p><h2>Bring your campus<br>into focus.</h2></div>
-        <div class="final-cta-actions"><a class="hero-action-primary" href="login.html">Sign in to CampusFlow <span aria-hidden="true">↗</span></a><button class="hero-action-secondary" type="button" onclick="openModal()">Create an account</button></div>
+        <div class="final-cta-actions"><a class="hero-action-primary" href="login.html">Sign in to CampusFlow <span aria-hidden="true">â†—</span></a><button class="hero-action-secondary" type="button" onclick="openModal()">Create an account</button></div>
       </div>
     </section>
 
@@ -3326,7 +3284,7 @@
         <div class="footer-content">
           <div class="footer-brand">
             <div class="logo">
-              <div class="logo-icon">🎓</div>
+              <div class="logo-icon">ðŸŽ“</div>
               <span>Attendance System</span>
             </div>
             <p>Connected attendance workflows for modern academic communities.</p>
@@ -3392,21 +3350,21 @@
 
       <div id="roleSelection" class="role-grid">
         <div class="role-option" onclick="registerAs('student')">
-          <div class="role-icon">👨‍🎓</div>
+          <div class="role-icon">ðŸ‘¨â€ðŸŽ“</div>
           <div class="role-info">
             <div class="role-name">Student</div>
             <div class="role-desc">Track and view your attendance records</div>
           </div>
         </div>
         <div class="role-option" onclick="registerAs('incharge')">
-          <div class="role-icon">👨‍🏫</div>
+          <div class="role-icon">ðŸ‘¨â€ðŸ«</div>
           <div class="role-info">
             <div class="role-name">Faculty/Incharge</div>
             <div class="role-desc">Manage class attendance and student records</div>
           </div>
         </div>
         <div class="role-option" onclick="registerAs('hod')">
-          <div class="role-icon">🏛️</div>
+          <div class="role-icon">ðŸ›ï¸</div>
           <div class="role-info">
             <div class="role-name">Head of Department</div>
             <div class="role-desc">Department-wide administration and oversight</div>
@@ -3537,7 +3495,7 @@
     }
   </script>
 
-  <script src="campusflow.js?v=20261129"></script>
+  <script src="campusflow.js?v=20261129-circle-particles"></script>
 </body>
 
 </html>

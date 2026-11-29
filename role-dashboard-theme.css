@@ -3,16 +3,16 @@ body.student-workspace,
 body.staff-workspace,
 body.college-admin-workspace,
 body.superadmin-workspace {
-	--ws-bg: #0b1020;
-	--ws-panel: #151c30;
-	--ws-panel-raised: #1a2238;
-	--ws-line: #ffffff16;
-	--ws-ink: #edf1fc;
-	--ws-muted: #9ca9c4;
-	--ws-blue: #7488ff;
-	--ws-violet: #a17aff;
-	--ws-cyan: #52c8e8;
-	color-scheme: dark;
+	--ws-bg: var(--theme-page);
+	--ws-panel: var(--theme-surface);
+	--ws-panel-raised: var(--theme-raised);
+	--ws-line: var(--theme-border);
+	--ws-ink: var(--theme-text);
+	--ws-muted: var(--theme-muted);
+	--ws-blue: var(--theme-primary);
+	--ws-violet: var(--theme-secondary);
+	--ws-cyan: var(--theme-info);
+	color-scheme: light;
 	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -358,4 +358,83 @@ body.superadmin-workspace[data-theme="light"] { color-scheme: light; }
 @media (prefers-reduced-motion: reduce) {
 	body.student-workspace *, body.staff-workspace *, body.college-admin-workspace *, body.superadmin-workspace *,
 	body.student-workspace *::before, body.staff-workspace *::before, body.college-admin-workspace *::before, body.superadmin-workspace *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Complete dual palette for every role workspace. */
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace) {
+	--ws-accent-soft:color-mix(in srgb,var(--ws-accent) 13%,transparent);
+	font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="light"] {
+	color-scheme:light;
+	color:var(--theme-text)!important;
+	background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--ws-accent) 8%,transparent),transparent 32%),var(--theme-page)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="light"].has-bg { background-color:var(--theme-page)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="dark"] {
+	color-scheme:dark;color:var(--theme-text)!important;
+	background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--ws-accent) 12%,transparent),transparent 34%),var(--theme-page)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="dark"].has-bg { background-color:var(--theme-page)!important; }
+
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(.header,.topbar) {
+	color:var(--theme-text)!important;background:color-mix(in srgb,var(--theme-sidebar) 94%,transparent)!important;
+	border-color:var(--theme-border)!important;box-shadow:var(--theme-shadow)!important;backdrop-filter:blur(16px);
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .sidebar {
+	color:var(--theme-secondary-text)!important;background:var(--theme-sidebar)!important;
+	border-color:var(--theme-border)!important;box-shadow:var(--theme-shadow)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .main { color:var(--theme-text)!important;background:transparent!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .sidebar :is(li,a,button,span,i) { color:var(--theme-secondary-text)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .sidebar li.active {
+	color:var(--theme-primary-hover)!important;background:linear-gradient(100deg,color-mix(in srgb,var(--ws-accent) 17%,var(--theme-surface)),color-mix(in srgb,var(--ws-accent-2) 10%,var(--theme-surface)))!important;
+	box-shadow:inset 3px 0 var(--ws-accent)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .sidebar li.active :is(a,button,span,i) { color:var(--theme-primary-hover)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .sidebar li:hover { color:var(--theme-primary-hover)!important;background:var(--ws-accent-soft)!important; }
+
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(.stat-card,.card,.session-card,.records-container,.attendance-box,.section-card,.panel,.status-box,.admin-settings-box,.table-container,.profile-card-v2,.sa-card,.sa-stat-card,.sa-panel,.chart-card) {
+	color:var(--theme-text)!important;background:var(--theme-surface)!important;border:1px solid var(--theme-border)!important;
+	box-shadow:var(--theme-shadow)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(.stat-card,.card,.session-card,.sa-card,.sa-stat-card):hover {
+	border-color:color-mix(in srgb,var(--ws-accent) 48%,var(--theme-border))!important;box-shadow:var(--theme-shadow-raised)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(.card-title,.stat-value,.card-value,.status-title,.admin-settings-title,.admin-setting-value,main h1,main h2,main h3,main h4) { color:var(--theme-text)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(.stat-label,.card-subtitle,.step-description,.session-label,.admin-setting-label,.muted,.text-muted,.sa-stat-card .label,.sa-stat-card .hint,.sa-summary-card .label,.sa-summary-card .trend,.sa-config-item .sublabel) { color:var(--theme-muted)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] main :where(p,label,.description,.helper-text) { color:var(--theme-secondary-text); }
+
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] table { color:var(--theme-text)!important;background:var(--theme-surface)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(th,thead) { color:var(--theme-secondary-text)!important;background:var(--theme-raised)!important;border-color:var(--theme-border)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] td { color:var(--theme-secondary-text)!important;border-color:var(--theme-divider)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] tbody tr:hover { background:var(--ws-accent-soft)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(input,select,textarea) {
+	color:var(--theme-text)!important;background:var(--theme-raised)!important;border:1px solid var(--theme-border)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(input,textarea)::placeholder { color:var(--theme-subtle)!important;opacity:1; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] select option { color:var(--theme-text)!important;background:var(--theme-surface)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(input,select,textarea,button):disabled { opacity:1!important;color:var(--theme-muted)!important;background:var(--theme-raised)!important;border-color:var(--theme-border)!important;cursor:not-allowed!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] .header :is(a,.header-title,.user-name,.header-label) { color:var(--theme-secondary-text)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(.tooltip,.custom-tooltip,[role="tooltip"]) { color:var(--theme-text)!important;background:var(--theme-raised)!important;border:1px solid var(--theme-border)!important;box-shadow:var(--theme-shadow-raised)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(.modal,.modal-content,.modal-card,.notification-list,.notify-list,.notify-dropdown,.dropdown-menu,.menu-popover) {
+	color:var(--theme-text)!important;background:var(--theme-surface)!important;border-color:var(--theme-border)!important;box-shadow:var(--theme-shadow-raised)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(.modal-content,.modal-card,.notification-list,.notify-list,.notify-dropdown,.dropdown-menu,.menu-popover) :is(h1,h2,h3,h4,p,label,strong,button,a) { color:var(--theme-text); }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :is(.modal-content,.modal-card,.notification-list,.notify-list,.notify-dropdown,.dropdown-menu,.menu-popover) :is(.muted,.hint,.description,.subtitle,small) { color:var(--theme-muted)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(.empty-state,.no-connection-message) { color:var(--theme-muted)!important;background:var(--theme-surface)!important;border-color:var(--theme-border)!important; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(button:not(.status-present):not(.status-absent):not(.status-late):not(.danger):not(.btn-danger):not(.delete-btn):not(.logout-btn)) {
+	transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme] :where(button:focus-visible,a:focus-visible) { outline:3px solid color-mix(in srgb,var(--theme-focus) 55%,transparent)!important;outline-offset:2px; }
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="light"] :where(.greeting-container,.greeting-block,#greetingBlock,.sa-greeting) {
+	color:#fff!important;background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--ws-accent) 35%,transparent),transparent 42%),linear-gradient(115deg,color-mix(in srgb,var(--ws-accent) 25%,#17213c),#283b65 72%,color-mix(in srgb,var(--ws-accent-2) 38%,#34446c))!important;
+	border:1px solid color-mix(in srgb,var(--ws-accent) 30%,#fff)!important;box-shadow:var(--theme-shadow-raised)!important;
+}
+body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace)[data-theme="light"] :where(.greeting-container,.greeting-block,#greetingBlock,.sa-greeting) :where(h1,h2,h3,p,span,small) { color:#f7f9ff!important; }
+
+@media(prefers-reduced-motion:reduce) {
+	body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace) *,
+	body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace) *::before,
+	body:is(.student-workspace,.staff-workspace,.college-admin-workspace,.superadmin-workspace) *::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
 }

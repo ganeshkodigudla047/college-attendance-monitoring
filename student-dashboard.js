@@ -563,6 +563,10 @@ onAuthStateChanged(auth, async (user) => {
             notificationsUnsubscribe();
             notificationsUnsubscribe = null;
         }
+        if (manualAttendanceUnsubscribe) {
+            manualAttendanceUnsubscribe();
+            manualAttendanceUnsubscribe = null;
+        }
         currentUser = user;
         console.log("Logged in:", user.uid);
 
@@ -622,6 +626,7 @@ onAuthStateChanged(auth, async (user) => {
         }
 
         // Hide loading screen — critical data is ready
+        listenToManualAttendanceRequest();
         if (window.hideLoading) window.hideLoading();
         initAutoLogout(() => signOut(auth), 'login.html', 60);
         loadAdSlot();
@@ -1575,10 +1580,113 @@ function euclideanDist(a, b) {
 function getFaceRMSE() { return Infinity; }
 function compareMeshes() { return false; }
 
-let verificationState = { gpsVerified: false, faceVerified: false, manualApproved: false, faceTrialsLeft: 3 };
+let verificationState = { gpsVerified: false, gpsCoordinates: null, faceVerified: false, manualApproved: false, faceTrialsLeft: 3 };
+let manualAttendanceRequest = null;
+let manualRequestSubmitting = false;
+let attendanceSubmitting = false;
+let manualAttendanceUnsubscribe = null;
+let manualRequestFeedback = "";
+
+function timestampToMillis(value) {
+    if (value?.toDate) return value.toDate().getTime();
+    if (value instanceof Date) return value.getTime();
+    return value ? new Date(value).getTime() : 0;
+}
+
+function listenToManualAttendanceRequest() {
+    if (!currentUser) return;
+    if (manualAttendanceUnsubscribe) manualAttendanceUnsubscribe();
+    const requestQuery = query(collection(db, "manualRequests"), where("userId", "==", currentUser.uid));
+    manualAttendanceUnsubscribe = onSnapshot(requestQuery, (snapshot) => {
+        const today = getTodayDate();
+        const session = getCurrentSession();
+        const requests = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
+            .filter((item) => item.date === today && (item.session === "FN" || item.session === "AN"))
+            .sort((a, b) => timestampToMillis(b.requestedAt) - timestampToMillis(a.requestedAt));
+        manualAttendanceRequest = requests[0] || null;
+        manualRequestFeedback = "";
+        if (manualAttendanceRequest?.status === "approved") {
+            const approvedAt = timestampToMillis(manualAttendanceRequest.approvedAt);
+            verificationState.manualApproved = Boolean(
+                approvedAt && Date.now() - approvedAt <= 5 * 60 * 1000 &&
+                session === manualAttendanceRequest.session && verificationState.gpsVerified
+            );
+        } else {
+            verificationState.manualApproved = false;
+        }
+        updateVerificationUI();
+    }, (error) => {
+        console.error("Manual attendance request listener failed:", error);
+        manualRequestFeedback = "Could not check approval status. Retry in a moment.";
+        updateVerificationUI();
+    });
+}
+
+async function submitManualAttendanceRequest() {
+    if (manualRequestSubmitting || !currentUser || !me) return;
+    const reasonInput = document.getElementById("manualReasonInput");
+    const reason = reasonInput?.value.trim() || "";
+    const session = getCurrentSession();
+    if (session !== "FN" && session !== "AN") {
+        manualRequestFeedback = "Manual approval can only be requested during an active session.";
+        updateVerificationUI();
+        return;
+    }
+    if (!verificationState.gpsVerified || !verificationState.gpsCoordinates) {
+        manualRequestFeedback = "Verify your campus location before requesting manual approval.";
+        updateVerificationUI();
+        return;
+    }
+    if (!reason) {
+        manualRequestFeedback = "Add a short reason for the manual verification request.";
+        updateVerificationUI();
+        reasonInput?.focus();
+        return;
+    }
+
+    manualRequestSubmitting = true;
+    manualRequestFeedback = "";
+    updateVerificationUI();
+    try {
+        const userRequests = await getDocs(query(collection(db, "manualRequests"), where("userId", "==", currentUser.uid)));
+        const duplicate = userRequests.docs.map((item) => ({ id: item.id, ...item.data() })).find((item) => {
+            if (item.date !== getTodayDate() || item.session !== session) return false;
+            if (item.status === "pending") return true;
+            const approvedAt = timestampToMillis(item.approvedAt);
+            return item.status === "approved" && approvedAt && Date.now() - approvedAt <= 5 * 60 * 1000;
+        });
+        if (duplicate) {
+            manualAttendanceRequest = duplicate;
+        } else {
+            const request = {
+                userId: currentUser.uid,
+                name: me.name || currentUser.displayName || "Student",
+                studentId: me.studentId || me.roll || "",
+                department: me.department || "",
+                collegeId: me.collegeId || null,
+                date: getTodayDate(),
+                session,
+                reason,
+                gps: { lat: verificationState.gpsCoordinates.latitude, lng: verificationState.gpsCoordinates.longitude },
+                requestedAt: serverTimestamp(),
+                status: "pending"
+            };
+            const requestRef = await addDoc(collection(db, "manualRequests"), request);
+            manualAttendanceRequest = { id: requestRef.id, ...request };
+            if (reasonInput) reasonInput.value = "";
+        }
+        manualRequestFeedback = "";
+    } catch (error) {
+        console.error("Manual attendance request failed:", error);
+        manualRequestFeedback = `Request could not be sent: ${error.message || "Please try again."}`;
+    } finally {
+        manualRequestSubmitting = false;
+        updateVerificationUI();
+    }
+}
 
 function resetVerification() {
-    verificationState = { gpsVerified: false, faceVerified: false, manualApproved: false, faceTrialsLeft: 3 };
+    verificationState = { gpsVerified: false, gpsCoordinates: null, faceVerified: false, manualApproved: false, faceTrialsLeft: 3 };
     updateVerificationUI();
     startGPSVerification();
 
@@ -1595,7 +1703,15 @@ function updateVerificationUI() {
     const gStatus = document.getElementById("gpsStatus"), fStatus = document.getElementById("faceStatus"), mStatus = document.getElementById("manualStatus");
     const gMsg = document.getElementById("gpsMessage"), fMsg = document.getElementById("faceMessage"), mMsg = document.getElementById("manualMessage");
     const gBtn = document.getElementById("gpsPermissionBtn"), fBtn = document.getElementById("facePermissionBtn"), mBtn = document.getElementById("manualRequestBtn");
+    const manualReasonInput = document.getElementById("manualReasonInput");
     const markBtn = document.getElementById("markBtn");
+    const currentSession = getCurrentSession();
+    if (manualAttendanceRequest?.status === "approved") {
+        const approvedAt = timestampToMillis(manualAttendanceRequest.approvedAt);
+        verificationState.manualApproved = Boolean(approvedAt && Date.now() - approvedAt <= 5 * 60 * 1000 && currentSession === manualAttendanceRequest.session && verificationState.gpsVerified);
+    } else {
+        verificationState.manualApproved = false;
+    }
 
     // ── Reset all step states first ──
     gpsStep.classList.remove("completed", "failed");
@@ -1606,6 +1722,7 @@ function updateVerificationUI() {
     if (gBtn) gBtn.style.display = "block";
     if (fBtn) fBtn.style.display = "none";
     if (mBtn) mBtn.style.display = "none";
+    if (manualReasonInput) manualReasonInput.style.display = "none";
     faceStep.classList.add("disabled");
     manualStep.classList.add("disabled");
 
@@ -1641,8 +1758,21 @@ function updateVerificationUI() {
         if (countSpan) countSpan.innerText = "0";
         manualStep.classList.remove("disabled");
         setSafeText(mStatus, "Required");
-        if (mBtn) mBtn.style.display = "block";
-        if (mMsg) setSafeText(mMsg, "Please request manual approval");
+        const approvalIsValid = manualAttendanceRequest?.status === "approved" && verificationState.manualApproved;
+        const requestPending = manualAttendanceRequest?.status === "pending";
+        if (mBtn) mBtn.style.display = manualRequestSubmitting || requestPending || approvalIsValid ? "none" : "block";
+        if (manualReasonInput) manualReasonInput.style.display = manualRequestSubmitting || requestPending || approvalIsValid ? "none" : "block";
+        if (mMsg) {
+            if (manualRequestFeedback) setSafeText(mMsg, manualRequestFeedback);
+            else if (manualRequestSubmitting) setSafeText(mMsg, "Submitting your request…");
+            else if (manualAttendanceRequest?.status === "pending") setSafeText(mMsg, "Request sent. Waiting for an administrator to review it.");
+            else if (manualAttendanceRequest?.status === "rejected") setSafeText(mMsg, "The request was declined. You can submit a new request if needed.");
+            else if (approvalIsValid) setSafeText(mMsg, "Approved. Complete attendance within the 5-minute approval window.");
+            else if (manualAttendanceRequest?.status === "approved") setSafeText(mMsg, "The approval window has expired. Request approval again.");
+            else setSafeText(mMsg, "Face verification could not be completed. Request administrator approval to continue.");
+        }
+        if (manualAttendanceRequest?.status === "pending") setSafeText(mStatus, "Pending review");
+        else if (manualAttendanceRequest?.status === "rejected") setSafeText(mStatus, "Declined");
     } else if (verificationState.gpsVerified) {
         // GPS done, face pending
         const trialsDiv = document.getElementById("faceTrials");
@@ -1656,17 +1786,36 @@ function updateVerificationUI() {
         manualStep.classList.add("completed");
         setSafeText(mStatus, "✓ Approved");
         if (mBtn) mBtn.style.display = "none";
+        if (manualReasonInput) manualReasonInput.style.display = "none";
     }
 
     // ── Mark button ──
-    const sess = getCurrentSession();
+    const sess = currentSession;
     const active = sess === "FN" || sess === "AN";
-    const ok = (verificationState.gpsVerified && (verificationState.faceVerified || verificationState.manualApproved));
+    const alreadyMarked = window.todayAttendanceStatuses?.[sess] === "Present";
+    const ok = verificationState.gpsVerified && (verificationState.faceVerified || verificationState.manualApproved);
+
+    const completedChecks = (verificationState.gpsVerified ? 1 : 0) + ((verificationState.faceVerified || verificationState.manualApproved) ? 1 : 0);
+    const progressPercent = Math.round(completedChecks / 2 * 100);
+    const ring = document.getElementById("verificationProgressRing");
+    const ringValue = document.getElementById("verificationProgressValue");
+    const progressBar = document.getElementById("verificationProgressBar");
+    const progressFill = document.getElementById("verificationProgressFill");
+    const progressText = document.getElementById("verificationProgressText");
+    const progressLabel = document.getElementById("verificationProgressLabel");
+    if (ring) { ring.style.setProperty("--progress", `${progressPercent}%`); ring.setAttribute("aria-valuenow", String(progressPercent)); }
+    if (ringValue) setSafeText(ringValue, `${progressPercent}%`);
+    if (progressBar) progressBar.setAttribute("aria-valuenow", String(progressPercent));
+    if (progressFill) progressFill.style.width = `${progressPercent}%`;
+    if (progressText) setSafeText(progressText, `${completedChecks} of 2 checks complete`);
+    if (progressLabel) setSafeText(progressLabel, completedChecks === 2 ? "Ready to submit" : "2 steps required");
 
     if (markBtn) {
         markBtn.style.display = "block";
-        markBtn.disabled = !ok || !active;
-        if (!active) {
+        markBtn.disabled = !ok || !active || alreadyMarked || attendanceSubmitting;
+        if (alreadyMarked) markBtn.innerText = `${sess} attendance already recorded`;
+        else if (attendanceSubmitting) markBtn.innerText = "Submitting attendance…";
+        else if (!active) {
             if (sess === "Holiday") markBtn.innerText = "Holiday - Marking Closed";
             else markBtn.innerText = sess === "Waiting" ? "Waiting for Session" : "Session Closed";
         }
@@ -1690,6 +1839,7 @@ async function verifyGPS() {
         const dist = getDistance(c.latitude, c.longitude, settings.latitude, settings.longitude);
         if (dist <= settings.radius) {
             verificationState.gpsVerified = true;
+            verificationState.gpsCoordinates = { latitude: c.latitude, longitude: c.longitude };
             updateVerificationUI();
             startFaceVerification();
         } else { throw new Error(`Too far (${Math.round(dist)}m)`); }
@@ -1843,26 +1993,70 @@ async function verifyFace() {
     }
 }
 const mReqBtn = document.getElementById("manualRequestBtn");
-if (mReqBtn) mReqBtn.onclick = async () => {
-    verificationState.manualApproved = true; updateVerificationUI();
-};
+if (mReqBtn) mReqBtn.onclick = submitManualAttendanceRequest;
 
 const markBtnMain = document.getElementById("markBtn");
-if (markBtnMain) markBtnMain.onclick = async () => {
-    try {
-        await saveAttendance(); await loadRecords(); await loadAttendanceSettings(); resetVerification();
-    } catch (e) { alert("Error: " + e); }
+const attendanceConfirmDialog = document.getElementById("attendanceConfirmDialog");
+const confirmAttendanceSubmit = document.getElementById("confirmAttendanceSubmit");
+const attendanceSuccessPanel = document.getElementById("attendanceSubmitSuccess");
+
+if (markBtnMain) markBtnMain.onclick = () => {
+    if (markBtnMain.disabled || attendanceSubmitting) return;
+    const session = getCurrentSession();
+    document.getElementById("attendanceSubmissionError")?.classList.add("hidden");
+    setSafeText(document.getElementById("attendanceConfirmMessage"), `Submit your verified ${session} attendance for ${new Date().toLocaleDateString()}?`);
+    attendanceSuccessPanel?.classList.add("hidden");
+    if (attendanceConfirmDialog?.showModal) attendanceConfirmDialog.showModal();
+    else if (window.confirm(`Submit your verified ${session} attendance?`)) confirmAttendanceSubmission();
 };
+
+document.getElementById("cancelAttendanceSubmit")?.addEventListener("click", () => attendanceConfirmDialog?.close());
+attendanceConfirmDialog?.addEventListener("click", (event) => {
+    if (event.target === attendanceConfirmDialog) attendanceConfirmDialog.close();
+});
+confirmAttendanceSubmit?.addEventListener("click", confirmAttendanceSubmission);
+
+async function confirmAttendanceSubmission() {
+    if (attendanceSubmitting || !markBtnMain || markBtnMain.disabled) return;
+    attendanceSubmitting = true;
+    if (attendanceConfirmDialog?.open) attendanceConfirmDialog.close();
+    if (confirmAttendanceSubmit) { confirmAttendanceSubmit.disabled = true; confirmAttendanceSubmit.textContent = "Submitting…"; }
+    updateVerificationUI();
+    try {
+        const submittedSession = getCurrentSession();
+        const saved = await saveAttendance();
+        if (!saved) return;
+        const successMessage = document.getElementById("attendanceSuccessMessage");
+        setSafeText(successMessage, `Your ${submittedSession} attendance was saved and confirmed.`);
+        attendanceSuccessPanel?.classList.remove("hidden");
+        try {
+            await loadRecords();
+            await loadAttendanceSettings();
+        } catch (refreshError) {
+            console.warn("Attendance saved, but the dashboard refresh failed:", refreshError);
+        }
+        resetVerification();
+    } catch (error) {
+        console.error("Attendance submission failed:", error);
+        const errorPanel = document.getElementById("attendanceSubmissionError");
+        setSafeText(errorPanel, `We couldn't confirm that attendance was saved. ${error.message || "Check your connection and try again."}`);
+        errorPanel?.classList.remove("hidden");
+    } finally {
+        attendanceSubmitting = false;
+        if (confirmAttendanceSubmit) { confirmAttendanceSubmit.disabled = false; confirmAttendanceSubmit.textContent = "Confirm & submit"; }
+        updateVerificationUI();
+    }
+}
 
 async function saveAttendance() {
     const today = getTodayDate(), sess = getCurrentSession();
     if (settings?.holiday || sess === "Holiday") {
         alert("Attendance marking is closed today because it is a holiday.");
-        return;
+        return false;
     }
     if (sess !== "FN" && sess !== "AN") {
         alert("Attendance marking is available only during the active session.");
-        return;
+        return false;
     }
     const docId = `${today}_${currentUser.uid}_${sess}`;
 
@@ -1893,7 +2087,7 @@ async function saveAttendance() {
         timestamp: serverTimestamp()
     });
 
-    alert("✓ Marked Present");
+    return true;
 }
 
 function getDistance(lat1, lon1, lat2, lon2) {
@@ -1906,11 +2100,27 @@ function setupNavigationGuard() {
     window.addEventListener('beforeunload', (e) => { if (currentUser) { e.preventDefault(); e.returnValue = ''; } });
 }
 
+function syncAttendanceTerminalContext() {
+    const session = getCurrentSession();
+    const isOpen = session === "FN" || session === "AN";
+    const label = settings?.holiday ? "Holiday closure" : isOpen ? `${session} session open` : session === "Waiting" ? "Between sessions" : "Session closed";
+    setSafeText(document.getElementById("terminalSessionState"), label);
+    setSafeText(document.getElementById("terminalActiveSession"), isOpen ? session : label);
+    setSafeText(document.getElementById("terminalDepartment"), me?.department || "Department not set");
+    setSafeText(document.getElementById("terminalAcademicYear"), me?.year || me?.academicYear || "Not specified");
+    setSafeText(document.getElementById("terminalFnStatus"), els.fnStatus?.innerText?.trim() || "Not available");
+    setSafeText(document.getElementById("terminalAnStatus"), els.anStatus?.innerText?.trim() || "Not available");
+    setSafeText(document.getElementById("terminalAttendanceRate"), els.percentage?.innerText?.trim() || "--");
+}
+
 function updateTime() {
     const now = new Date();
     setSafeText(els.currentTime, now.toLocaleTimeString());
     setSafeText(els.currentDate, now.toLocaleDateString());
     setSafeText(els.currentDay, now.toLocaleDateString(undefined, { weekday: 'long' }));
+    setSafeText(document.getElementById("terminalDate"), now.toLocaleDateString(undefined, { dateStyle: "medium" }));
+    setSafeText(document.getElementById("terminalClock"), now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    syncAttendanceTerminalContext();
 }
 setInterval(updateTime, 1000);
 updateTime();

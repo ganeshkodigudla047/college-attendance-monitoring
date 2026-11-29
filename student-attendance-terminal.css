@@ -1,0 +1,118 @@
+/* Focused visual layer for the real student self-attendance flow. */
+#markPage { width:min(1280px,100%); margin:0 auto; }
+.attendance-terminal-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:4px 0 18px; padding:30px clamp(22px,3vw,38px); border:1px solid #8293ff30; border-radius:22px; background:radial-gradient(ellipse at 82% 0%,#8d7cff25,transparent 38%),linear-gradient(118deg,#141b32,#1b2850 66%,#26305a); box-shadow:0 22px 60px #03081742; color:#f4f6ff; }
+.attendance-terminal-copy { max-width:720px; }
+.attendance-terminal-kicker,.attendance-section-kicker { color:#a9b7ff; font-size:9px; font-weight:850; letter-spacing:.17em; }
+.attendance-terminal-kicker span { display:inline-block; width:4px; height:4px; margin:0 7px 2px; border-radius:50%; background:#67d7ea; box-shadow:0 0 12px #67d7ea; }
+.attendance-terminal-copy h1 { margin:12px 0 7px; color:#f8f9ff!important; font-size:clamp(27px,3vw,38px); line-height:1.1; letter-spacing:-.045em; }
+.attendance-terminal-copy p { margin:0; color:#b6c2df!important; font-size:13px; line-height:1.6; }
+.attendance-terminal-live { display:flex; align-items:center; gap:11px; min-width:205px; padding:13px 15px; border:1px solid #ffffff1a; border-radius:14px; background:#ffffff09; box-sizing:border-box; }
+.attendance-live-dot { display:inline-block; width:8px; height:8px; flex:0 0 8px; border-radius:50%; background:#56d6b5; box-shadow:0 0 13px #56d6b588; }
+.attendance-terminal-live div { display:flex; min-width:0; flex-direction:column; gap:5px; }
+.attendance-terminal-live strong { color:#f2f5ff; font-size:12px; }
+.attendance-terminal-live small { color:#aab5d1; font-size:10px; white-space:nowrap; }
+.attendance-terminal-context { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; margin-bottom:18px; }
+.terminal-context-item { display:flex; min-height:80px; flex-direction:column; justify-content:center; gap:8px; padding:14px 17px; border:1px solid #ffffff13; border-radius:15px; background:linear-gradient(145deg,#182137,#131a2c); box-shadow:0 10px 28px #03081724; }
+.terminal-context-item>span,.terminal-context-progress>div:last-child>span { color:#8592b1; font-size:8px; font-weight:850; letter-spacing:.13em; }
+.terminal-context-item>strong,.terminal-context-progress strong { overflow:hidden; color:#eef2ff; font-size:12px; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+.terminal-context-progress { flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; }
+.terminal-context-progress>div:last-child { display:flex; min-width:0; flex-direction:column; gap:6px; }
+@property --progress { syntax:"<percentage>"; inherits:false; initial-value:0%; }
+.terminal-progress-ring { --progress:0%; position:relative; display:grid; width:46px; height:46px; flex:0 0 46px; place-items:center; border-radius:50%; background:conic-gradient(#69d6e7 var(--progress),#ffffff16 0); transition:--progress .58s cubic-bezier(.2,.8,.2,1); }
+.terminal-progress-ring::before { content:""; position:absolute; inset:4px; border:1px solid #ffffff16; border-radius:50%; background:#151d32; }
+.terminal-progress-ring span { position:relative; z-index:1; color:#f3f6ff; font-size:10px; font-weight:850; }
+.attendance-session-snapshot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:-7px 0 18px; }
+.attendance-session-snapshot>div { display:flex; min-height:55px; align-items:center; justify-content:space-between; gap:12px; padding:12px 15px; border:1px solid #ffffff12; border-radius:13px; background:#11192b; }
+.attendance-session-snapshot>div>span { color:#8592b1; font-size:8px; font-weight:850; letter-spacing:.13em; }
+.attendance-session-snapshot strong { overflow:hidden; color:#e8eefb; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+#markPage .center-container { width:100%; max-width:1000px; margin:0 auto; }
+#markPage .attendance-box { width:100%; max-width:none; padding:clamp(20px,3vw,34px); border:1px solid #ffffff18; border-radius:22px; background:linear-gradient(150deg,#161e33ed,#11182aef); box-shadow:0 24px 65px #02061448; color:#edf1fc; }
+.attendance-box-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.attendance-box-heading h2 { margin:6px 0 0; color:#f4f6ff!important; font-size:22px; letter-spacing:-.035em; }
+.attendance-session-chip { display:flex; align-items:center; gap:9px; padding:9px 12px; border:1px solid #8995ff32; border-radius:11px; background:#7384ff13; }
+.attendance-session-chip span { color:#8f9cba; font-size:8px; font-weight:850; letter-spacing:.12em; }
+.attendance-session-chip strong { color:#c4ccff; font-size:12px; }
+#markPage .attendance-box .attendance-box-intro { margin:8px 0 18px; color:#a4b0ca!important; font-size:12px; }
+#markPage .mark-session-box { position:relative; margin:18px 0; padding:19px 22px; overflow:hidden; border:1px solid #8295ff34; border-radius:17px; background:radial-gradient(ellipse at 80% 0%,#54c7e71a,transparent 40%),linear-gradient(120deg,#1a2845,#20264b); box-shadow:inset 0 1px #ffffff0b,0 15px 36px #03081738; }
+.mark-session-meta { display:flex; align-items:center; gap:8px; margin-bottom:9px; color:#9eaacc; font-size:8px; font-weight:850; letter-spacing:.14em; }
+#markPage .mark-session-name { margin-bottom:6px; color:#f5f7ff!important; font-size:21px; }
+#markPage .mark-time-left { padding:0; border-radius:0; background:transparent; color:#aebeff!important; font-size:12px; }
+.verification-progress-copy { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 8px; color:#bbc5dc; font-size:11px; font-weight:650; }
+.verification-progress-copy strong { color:#aebcff; font-size:10px; }
+.verification-progress-track { height:5px; overflow:hidden; border-radius:99px; background:#ffffff12; }
+.verification-progress-track span { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#59cde7,#8188ff,#ae7cff); box-shadow:0 0 15px #788cff66; transition:width .4s cubic-bezier(.2,.8,.2,1); }
+#markPage .verification-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin:18px 0; }
+#markPage .step-box { min-width:0; min-height:150px; margin:0; padding:15px; border:1px solid #ffffff16; border-radius:15px; background:linear-gradient(145deg,#1b243a,#171e31); box-shadow:0 10px 25px #03081724; }
+#markPage .step-box.disabled { opacity:.62; background:#131a2b; border-color:#ffffff0c; }
+#markPage .step-box.completed { opacity:1; background:linear-gradient(145deg,#152d32,#172a35); border-color:#4ed3aa56; box-shadow:0 0 0 1px #4ed3aa12,0 12px 28px #02081730; }
+#markPage .step-box.failed { opacity:1; background:linear-gradient(145deg,#321f2b,#261b2a); border-color:#fa718050; }
+#markPage .step-header { flex-wrap:wrap; gap:8px; }
+#markPage .step-number { width:28px; height:28px; background:#7584ff1d; color:#c4cbff; border:1px solid #8292ff35; }
+#markPage .step-title { color:#e8edfa!important; font-size:11px; }
+#markPage .step-status { margin-left:auto; border:1px solid #f5c5632b; background:#f0b84412; color:#f4ce82; font-size:9px; }
+#markPage .step-box.completed .step-status { border-color:#4ed3aa36; background:#4ed3aa12; color:#78e2bd; }
+#markPage .step-box.failed .step-status { border-color:#fa718036; background:#fa718014; color:#ff9ca8; }
+#markPage .step-message { min-height:32px; margin:10px 0; color:#a7b3cc!important; font-size:10px; line-height:1.5; }
+#markPage .permission-btn,#markPage .request-btn { min-height:36px; padding:8px 11px; border:1px solid #8b98ff4a; border-radius:9px; background:#7384ff18; color:#cbd1ff; font-size:10px; font-weight:750; }
+#markPage .permission-btn:hover,#markPage .request-btn:hover { background:#7e8cff2d; box-shadow:0 8px 20px #6477ff20; }
+.manual-reason-input { width:100%; min-height:76px; margin:7px 0 9px; padding:10px 11px; resize:vertical; border:1px solid #ffffff20; border-radius:10px; background:#10172a!important; color:#edf1fc!important; font-size:11px; }
+#markPage video { width:100%; max-width:360px; margin-top:12px; border:1px solid #ffffff20; border-radius:13px; background:#080d18; }
+#markPage .mark-btn-main { position:relative; width:100%; min-height:52px; margin-top:8px; border:1px solid #a4aaff4a; border-radius:13px; background:linear-gradient(105deg,#526cff,#8164e9); color:#fff; font-size:13px; font-weight:800; box-shadow:0 12px 28px #6676ff30; transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease; }
+#markPage .mark-btn-main:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 17px 32px #6676ff45; }
+#markPage .mark-btn-main:disabled { cursor:not-allowed; opacity:.55; box-shadow:none; }
+.attendance-submit-success { display:flex; align-items:center; gap:12px; margin-top:14px; padding:14px 16px; border:1px solid #50d5ad45; border-radius:13px; background:linear-gradient(110deg,#193b36,#17302f); color:#e7fff6; animation:attendanceSuccessIn .35s ease both; }
+.attendance-submit-success>div { display:flex; flex-direction:column; gap:4px; }
+.attendance-submit-success strong { font-size:12px; }
+.attendance-submit-success>div span { color:#a5d9c8; font-size:10px; }
+.attendance-success-icon { display:grid; width:31px; height:31px; place-items:center; border-radius:50%; background:#52d5a52b; color:#76e7bd; font-weight:900; }
+.attendance-submission-error { margin-top:12px; padding:12px 14px; border:1px solid #fa718044; border-radius:11px; background:#fa718012; color:#ffabb5; font-size:11px; line-height:1.55; }
+@keyframes attendanceSuccessIn { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+.attendance-confirm-dialog { width:min(430px,calc(100% - 28px)); padding:28px; border:1px solid #8997ff35; border-radius:20px; background:radial-gradient(ellipse at 100% 0%,#8d7cff22,transparent 43%),#171f34; color:#edf1fc; box-shadow:0 32px 100px #0009; }
+.attendance-confirm-dialog::backdrop { background:#070b17b8; backdrop-filter:blur(7px); }
+.attendance-dialog-mark { display:grid; width:42px; height:42px; margin-bottom:18px; place-items:center; border:1px solid #8b99ff40; border-radius:13px; background:#7b8cff18; color:#bfc8ff; font-size:21px; font-weight:900; }
+.attendance-confirm-dialog h2 { margin:9px 0 7px; color:#f4f6ff!important; font-size:20px; letter-spacing:-.03em; }
+.attendance-confirm-dialog p { margin:0; color:#aeb9d0!important; font-size:12px; line-height:1.65; }
+.attendance-dialog-actions { display:flex; gap:9px; margin-top:23px; }
+.attendance-dialog-actions button { flex:1; min-height:42px; padding:9px 12px; border-radius:10px; font-size:10px; font-weight:750; cursor:pointer; }
+.attendance-dialog-cancel { border:1px solid #ffffff20; background:#ffffff08; color:#d4dcef; }
+.attendance-dialog-confirm { border:1px solid #9ba6ff5c; background:linear-gradient(105deg,#566fff,#8266e7); color:white; }
+@media (max-width:850px) { .attendance-terminal-context { grid-template-columns:repeat(2,minmax(0,1fr)); } #markPage .verification-steps { grid-template-columns:1fr; } #markPage .step-box { min-height:0; } }
+@media (max-width:600px) { #markPage { padding-bottom:16px; } .attendance-terminal-header { align-items:flex-start; flex-direction:column; gap:18px; padding:22px 19px; border-radius:18px; } .attendance-terminal-live { width:100%; } .attendance-terminal-context { gap:8px; } .terminal-context-item { min-height:72px; padding:12px; } .terminal-context-progress { gap:8px; } .terminal-progress-ring { width:40px; height:40px; flex-basis:40px; } .attendance-session-snapshot { grid-template-columns:1fr; gap:7px; } .attendance-session-snapshot>div { min-height:48px; } #markPage .center-container { padding:0; } #markPage .attendance-box { padding:18px 14px; border-radius:17px; } .attendance-box-heading h2 { font-size:19px; } #markPage .mark-btn-main { position:sticky; bottom:10px; z-index:8; box-shadow:0 10px 25px #05081766; } .attendance-dialog-actions { flex-direction:column-reverse; } }
+@media (prefers-reduced-motion: reduce) { .verification-progress-track span,.attendance-submit-success { animation:none!important; transition:none!important; } }
+
+/* The attendance terminal has a deep feature header in both palettes; its work surfaces adapt. */
+body.student-workspace[data-theme="light"] #markPage .attendance-box { color:var(--theme-text)!important;background:var(--theme-surface)!important;border-color:var(--theme-border)!important;box-shadow:var(--theme-shadow)!important; }
+body.student-workspace[data-theme="light"] #markPage .attendance-box .attendance-box-heading h2,
+body.student-workspace[data-theme="light"] #markPage .attendance-box .step-title { color:var(--theme-text)!important; }
+body.student-workspace[data-theme="light"] #markPage .attendance-box .attendance-box-intro,
+body.student-workspace[data-theme="light"] #markPage .attendance-box .step-message { color:var(--theme-muted)!important; }
+body.student-workspace[data-theme="light"] .terminal-context-item,
+body.student-workspace[data-theme="light"] .attendance-session-snapshot>div,
+body.student-workspace[data-theme="light"] #markPage .step-box { background:var(--theme-surface)!important;border-color:var(--theme-border)!important;box-shadow:var(--theme-shadow)!important; }
+body.student-workspace[data-theme="light"] .terminal-context-item>span,
+body.student-workspace[data-theme="light"] .terminal-context-progress>div:last-child>span,
+body.student-workspace[data-theme="light"] .attendance-session-snapshot>div>span { color:var(--theme-muted)!important; }
+body.student-workspace[data-theme="light"] .terminal-context-item>strong,
+body.student-workspace[data-theme="light"] .terminal-context-progress strong,
+body.student-workspace[data-theme="light"] .attendance-session-snapshot strong { color:var(--theme-text)!important; }
+body.student-workspace[data-theme="light"] .terminal-progress-ring { background:conic-gradient(var(--theme-info) var(--progress),var(--theme-divider) 0); }
+body.student-workspace[data-theme="light"] .terminal-progress-ring::before { background:var(--theme-surface);border-color:var(--theme-border); }
+body.student-workspace[data-theme="light"] .terminal-progress-ring span { color:var(--theme-text); }
+body.student-workspace[data-theme="light"] #markPage .manual-reason-input { color:var(--theme-text)!important;background:var(--theme-raised)!important;border-color:var(--theme-border)!important; }
+body.student-workspace[data-theme="light"] .attendance-confirm-dialog { color:var(--theme-text);background:var(--theme-surface);border-color:var(--theme-border);box-shadow:var(--theme-shadow-raised); }
+body.student-workspace[data-theme="light"] .attendance-confirm-dialog h2 { color:var(--theme-text)!important; }
+body.student-workspace[data-theme="light"] .attendance-confirm-dialog p { color:var(--theme-muted)!important; }
+body.student-workspace[data-theme="light"] .attendance-dialog-cancel { color:var(--theme-secondary-text);background:var(--theme-raised);border-color:var(--theme-border); }
+body.student-workspace[data-theme="light"] .attendance-submission-error { color:#a92339;background:#fff0f1;border-color:#edb5bd; }
+
+@keyframes attendanceTerminalEnter { from { opacity:0;translate:0 12px; } to { opacity:1;translate:0 0; } }
+#markPage .attendance-terminal-header { animation:attendanceTerminalEnter .52s cubic-bezier(.2,.75,.25,1) both; }
+#markPage .terminal-context-item { animation:attendanceTerminalEnter .42s cubic-bezier(.2,.75,.25,1) both; }
+#markPage .terminal-context-item:nth-child(2) { animation-delay:55ms; }
+#markPage .terminal-context-item:nth-child(3) { animation-delay:110ms; }
+#markPage .terminal-context-item:nth-child(4) { animation-delay:165ms; }
+#markPage .attendance-box { animation:attendanceTerminalEnter .48s cubic-bezier(.2,.75,.25,1) 90ms both; }
+#markPage .step-box { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+#markPage .step-box:hover { transform:translateY(-2px);border-color:color-mix(in srgb,var(--theme-primary) 45%,var(--theme-border)); }
+#markPage .attendance-dialog-confirm:active,#markPage .attendance-dialog-cancel:active { transform:scale(.98); }
+@media (prefers-reduced-motion:reduce) { #markPage .attendance-terminal-header,#markPage .terminal-context-item,#markPage .attendance-box { animation:none!important; } }

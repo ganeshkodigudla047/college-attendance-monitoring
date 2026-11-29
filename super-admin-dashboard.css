@@ -1,17 +1,30 @@
 /* ===== MODERN REDESIGN VARIABLES ===== */
 :root {
-	--primary: #6366f1;
-	--primary-hover: #4f46e5;
+	--primary: var(--theme-primary, #536dfe);
+	--primary-hover: var(--theme-primary-hover, #4056d8);
 	--accent-violet: #8b5cf6;
 	--accent-rose: #f43f5e;
-	--bg-page: #f8fafc;
-	--card-bg: rgba(255, 255, 255, 0.85);
-	--sidebar-bg: rgba(255, 255, 255, 0.9);
-	--header-bg: rgba(255, 255, 255, 0.8);
-	--text-main: #0f172a;
-	--text-muted: #64748b;
-	--border-light: rgba(0, 0, 0, 0.05);
-	--glass-border: rgba(255, 255, 255, 0.6);
+	--bg-page: var(--theme-page, #f3f5fb);
+	--card-bg: var(--theme-surface, #fff);
+	--sidebar-bg: var(--theme-sidebar, #fbfcff);
+	--header-bg: var(--theme-sidebar, #fbfcff);
+	--text-main: var(--theme-text, #18213a);
+	--text-muted: var(--theme-muted, #586781);
+	--border-light: var(--theme-divider, #e7ebf2);
+	--glass-border: var(--theme-border, #d8deea);
+	--apple-primary: var(--theme-primary, #536dfe);
+	--apple-primary-hover: var(--theme-primary-hover, #4056d8);
+	--apple-text: var(--theme-text, #18213a);
+	--apple-text-secondary: var(--theme-muted, #586781);
+	--apple-card-bg: var(--theme-surface, #fff);
+	--apple-glass-border: var(--theme-border, #d8deea);
+	--apple-border: var(--theme-divider, #e7ebf2);
+	--apple-shadow: var(--theme-shadow, 0 12px 32px #1e2d5014);
+	--apple-shadow-hover: var(--theme-shadow-raised, 0 20px 48px #1e2d5020);
+	--apple-radius-xl: 24px;
+	--apple-radius-lg: 18px;
+	--apple-radius-md: 12px;
+	--apple-radius-sm: 8px;
 	--radius-xl: 24px;
 	--radius-lg: 18px;
 	--radius-md: 12px;
@@ -20,6 +33,26 @@
 	--shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
 	--shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
 	--font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body.superadmin-workspace {
+	--bg-page:var(--theme-page);
+	--card-bg:var(--theme-surface);
+	--sidebar-bg:var(--theme-sidebar);
+	--header-bg:var(--theme-sidebar);
+	--text-main:var(--theme-text);
+	--text-muted:var(--theme-muted);
+	--border-light:var(--theme-divider);
+	--glass-border:var(--theme-border);
+	--apple-primary:var(--theme-primary);
+	--apple-primary-hover:var(--theme-primary-hover);
+	--apple-text:var(--theme-text);
+	--apple-text-secondary:var(--theme-muted);
+	--apple-card-bg:var(--theme-surface);
+	--apple-glass-border:var(--theme-border);
+	--apple-border:var(--theme-divider);
+	--apple-shadow:var(--theme-shadow);
+	--apple-shadow-hover:var(--theme-shadow-raised);
 }
 
 /* ===== BASE LAYOUT OVERRIDES ===== */

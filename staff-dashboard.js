@@ -2053,7 +2053,7 @@ async function handleProfileRequest(requestId, status) {
 async function openRequestModal(field, label) {
   activeRequestField = field;
   activeRequestLabel = label;
-  if (modalTitle) modalTitle.innerHTML = `� REQUEST APPROVAL: ${activeRequestLabel}`;
+  if (modalTitle) modalTitle.innerHTML = `📝 REQUEST APPROVAL: ${activeRequestLabel}`;
 
   // Update modal description to be clearer about approval process
   if (modalDesc) {
